@@ -7,125 +7,545 @@
 <meta name="description" content="আমানত অ্যাপ: ৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ। আজ মাত্র ৳১, কাল ৳২... এভাবে বছরে ৳৬৬,৭৯৫। অফলাইন, ডেটা ফোনেই থাকে; চাইলে নিজের Google Drive দিয়ে multi-device sync।">
 <meta property="og:title" content="আমানত — সঞ্চয় চ্যালেঞ্জ ২০২৭">
 <meta property="og:description" content="আজ মাত্র ৳১, কাল ৳২... বছরে ৳৬৬,৭৯৫। অফলাইন বাংলা সঞ্চয় অ্যাপ।">
-<meta property="og:image" content="amanat-logo.png">
+<meta property="og:image" content="https://ibrahimmonir.com/amanat/amanat-logo.png">
+<meta property="og:url" content="https://ibrahimmonir.com/amanat">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="amanat-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--mint:#F5FAF7;--pine:#0D2C24;--forest:#17614B;--gold:#C9A84C;--goldl:#E3C878;--muted:#64776E;--soft:#E6F5EE}
+:root{
+  --ink:#0b0f17;--ink2:#121722;--red:#ed1c24;--text:#0f1420;--muted:#5b6472;--border:#e6e9ee;
+  --pine:#0D2C24;--forest:#17614B;--forest2:#1e7a5c;--gold:#C9A84C;--goldl:#E3C878;--mint:#F5FAF7;--soft:#E6F5EE;--bmuted:#5f7268;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--mint);color:var(--pine);line-height:1.7}
-.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-header{padding:22px 0;display:flex;align-items:center;gap:14px}
-header img{width:56px;height:56px;border-radius:50%}
-header b{font-size:26px}
-header span{color:var(--muted);display:block;font-size:14px;line-height:1.3}
-.hero{background:linear-gradient(135deg,var(--pine),var(--forest));color:#fff;border-radius:32px;padding:56px 40px;text-align:center}
-.hero img{width:140px;height:140px;border-radius:50%;border:3px solid var(--gold)}
-.hero h1{font-size:52px;margin:14px 0 4px}
-.hero .sub{color:var(--goldl);font-size:22px;font-weight:700}
-.hero p{color:#CDEBDB;max-width:640px;margin:16px auto 28px;font-size:18px}
-.btn{display:inline-block;background:var(--gold);color:var(--pine);font-weight:800;font-size:20px;padding:16px 42px;border-radius:999px;text-decoration:none}
-.btn:hover{background:var(--goldl)}
-.note{color:#CDEBDB;font-size:14px;margin-top:14px}
-section{padding:52px 0 8px}
-h2{font-size:32px;text-align:center;margin-bottom:8px}
-.lead{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 2px 14px rgba(13,44,36,.06)}
-.card h3{color:var(--forest);margin-bottom:6px;font-size:20px}
-.card p{color:var(--muted);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;text-align:center}
-.step .num{width:54px;height:54px;border-radius:50%;background:var(--pine);color:var(--goldl);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
-.shots{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
-.shots img{width:270px;border-radius:28px;box-shadow:0 10px 34px rgba(13,44,36,.16)}
-.qr{text-align:center}
-.qr img{width:210px;background:#fff;padding:14px;border-radius:24px}
-ol.install{max-width:640px;margin:0 auto;padding-left:26px}
-ol.install li{margin-bottom:10px}
-.privacy{background:var(--soft);border-radius:24px;padding:30px;text-align:center}
-footer{text-align:center;padding:44px 0 54px;color:var(--muted);font-size:15px}
-footer b{color:var(--pine)}
-a{color:var(--forest)}
-@media(max-width:640px){.hero{padding:40px 22px}.hero h1{font-size:40px}}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;color:var(--pine);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.en{font-family:Inter,system-ui,sans-serif}
+
+/* ===== Primary site topbar + header (ibrahimmonir.com) ===== */
+.topbar{background:var(--ink);height:36px;display:flex;align-items:center;font-size:.78rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;width:100%}
+.topbar a{color:rgba(255,255,255,.72);display:inline-flex;align-items:center;gap:6px}
+.topbar a:hover{color:#fff}
+.topbar .mail{color:#ff6b70;border:1px solid rgba(237,28,36,.35);background:rgba(237,28,36,.12);padding:1px 10px;border-radius:6px;font-family:Inter,sans-serif;font-size:.74rem}
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 6px 20px -12px rgba(16,24,40,.14)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:Inter,sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:#0f1420;line-height:1;white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:2px}
+.main-nav a{font-family:Inter,sans-serif;font-size:.92rem;font-weight:500;color:#333a47;padding:8px 11px;border-radius:8px}
+.main-nav a:hover{color:var(--red);background:#f6f7f9}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn-login{font-family:Inter,sans-serif;background:var(--red);color:#fff;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:9px;white-space:nowrap}
+.btn-login:hover{background:#cf1219}
+.hamburger{display:none;background:none;border:1px solid var(--border);border-radius:9px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;color:var(--text)}
+.mobile-menu{display:none;border-top:1px solid var(--border);background:#fff;padding:10px 20px 16px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;font-family:Inter,sans-serif;font-weight:500;color:#333a47;padding:11px 4px;border-bottom:1px solid #f0f2f5}
+.mobile-menu a:last-child{border-bottom:none;color:var(--red);font-weight:600}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(201,168,76,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(30,122,92,.55),transparent 60%),linear-gradient(150deg,#0a241d 0%,var(--pine) 45%,#123c2f 100%);color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding:72px 20px 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(227,200,120,.35);color:var(--goldl);font-size:.86rem;font-weight:600;padding:6px 14px 6px 8px;border-radius:999px}
+.eyebrow img{width:24px;height:24px;border-radius:50%}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4rem);line-height:1.18;font-weight:700;margin:22px 0 6px}
+.hero h1 .gold{color:var(--goldl)}
+.hero .sub{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:600;color:#bfe6d2}
+.hero p.lead{color:#cfe9da;font-size:1.06rem;max-width:540px;margin:16px 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn-download{display:inline-flex;align-items:center;gap:11px;background:linear-gradient(180deg,#d9bc66,var(--gold));color:#231a04;font-weight:700;font-size:1.12rem;padding:15px 30px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(201,168,76,.65)}
+.btn-download:hover{filter:brightness(1.06)}
+.btn-download svg{flex:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:#eafff3;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:14px 22px;border-radius:14px}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.hero-meta{margin-top:20px;color:#9fc9b2;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 18px}
+.hero-meta span{display:inline-flex;gap:6px;align-items:center}
+.hero-visual{position:relative;justify-self:center}
+.phone{width:min(300px,74vw);border-radius:38px;padding:10px;background:#101613;box-shadow:0 40px 70px -25px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);transform:rotate(2.2deg)}
+.phone img{border-radius:30px}
+.chip{position:absolute;background:#fff;color:var(--pine);border-radius:14px;padding:9px 15px;box-shadow:0 16px 34px -12px rgba(0,0,0,.45);font-weight:700;line-height:1.25;z-index:2}
+.chip small{display:block;color:var(--bmuted);font-weight:500;font-size:.74rem}
+.chip-a{top:34px;left:-64px;transform:rotate(-3deg)}
+.chip-b{bottom:88px;right:-58px;transform:rotate(2.5deg)}
+.chip-c{bottom:-16px;left:-30px;transform:rotate(-1.5deg);background:var(--gold);color:#231a04}
+.chip-c small{color:#5c4a12}
+
+/* ===== Sections ===== */
+section{padding:76px 0 10px}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--forest);font-weight:700;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);line-height:1.3;font-weight:700;margin:6px 0 10px}
+.sec-head p{color:var(--bmuted);font-size:1.03rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* how it works */
+.plan-cards{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;margin-bottom:20px}
+.plan{border-radius:22px;padding:30px;border:1px solid #dcebe1;background:var(--mint)}
+.plan.main{background:linear-gradient(150deg,var(--pine),#15402f);color:#fff;border:none;position:relative;overflow:hidden}
+.plan .tag{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--gold);color:#231a04;margin-bottom:14px}
+.plan.alt .tag{background:var(--soft);color:var(--forest)}
+.plan h3{font-size:1.45rem;margin-bottom:8px}
+.plan p{color:inherit;opacity:.88}
+.plan .big{font-size:2.1rem;font-weight:700;line-height:1.25;margin:14px 0 2px}
+.plan.main .big{color:var(--goldl)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:#fff;border:1px solid #e2eee6;border-radius:20px;padding:26px 22px}
+.step .num{width:46px;height:46px;border-radius:14px;background:var(--pine);color:var(--goldl);font-size:1.25rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-size:1.12rem;margin-bottom:5px}
+.step p{color:var(--bmuted);font-size:.95rem}
+
+/* month table */
+.table-wrap{overflow-x:auto;border:1px solid #dcebe1;border-radius:20px;background:#fff}
+table.months{width:100%;border-collapse:collapse;min-width:640px;font-size:.98rem}
+table.months th{background:var(--pine);color:#eafff3;text-align:left;padding:14px 18px;font-weight:600}
+table.months td{padding:11px 18px;border-top:1px solid #edf3ef}
+table.months tr:nth-child(even) td{background:#f7fbf8}
+table.months td.amt,table.months th.amt{text-align:right;font-weight:700;color:var(--forest)}
+table.months td.cum,table.months th.cum{text-align:right;color:var(--bmuted)}
+table.months tr.total td{background:var(--soft);font-weight:700;color:var(--pine);border-top:2px solid var(--gold)}
+.bar{height:7px;border-radius:99px;background:#e7f0ea;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--forest2),var(--gold));border-radius:99px}
+
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#fff;border:1px solid #e2eee6;border-radius:20px;padding:26px;transition:transform .25s ease,box-shadow .25s ease}
+.feat:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(13,44,36,.35)}
+.feat .icon{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--forest);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.feat h3{font-size:1.14rem;margin-bottom:5px}
+.feat p{color:var(--bmuted);font-size:.96rem}
+
+/* gallery */
+.gallery{background:var(--mint);border-block:1px solid #e2eee6;margin-top:76px;padding:76px 0 84px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.shot{text-align:center}
+.shot .frame{border-radius:30px;padding:8px;background:#101613;box-shadow:0 24px 44px -22px rgba(13,44,36,.5)}
+.shot img{border-radius:24px;width:100%}
+.shot figcaption{margin-top:14px;font-weight:600}
+.shot figcaption span{display:block;color:var(--bmuted);font-weight:400;font-size:.9rem}
+
+/* install + qr */
+.install-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+ol.install{list-style:none;counter-reset:inst}
+ol.install li{counter-increment:inst;position:relative;padding:0 0 22px 58px;color:#33473c}
+ol.install li::before{content:counter(inst,bengali);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--forest);font-weight:700;display:flex;align-items:center;justify-content:center;border:1px solid #cfe6d8}
+ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top:46px;bottom:2px;width:2px;background:#dcebe1}
+.qr-card{background:linear-gradient(160deg,#fff,var(--mint));border:1px solid #dcebe1;border-radius:24px;padding:32px;text-align:center}
+.qr-card img.qr{width:196px;margin:6px auto 14px;background:#fff;padding:12px;border-radius:18px;border:1px solid #e2eee6}
+.qr-card .url{font-family:Inter,sans-serif;font-weight:700;color:var(--forest)}
+.qr-card p{color:var(--bmuted);font-size:.95rem}
+
+/* privacy */
+.privacy{background:linear-gradient(140deg,var(--pine),#15402f);border-radius:28px;color:#eafff3;padding:46px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.privacy .shield{width:92px;height:92px;border-radius:26px;background:rgba(227,200,120,.14);border:1px solid rgba(227,200,120,.4);display:flex;align-items:center;justify-content:center;color:var(--goldl)}
+.privacy h2{color:#fff;margin-top:0}
+.privacy p{color:#cfe9da;max-width:760px}
+.privacy a{color:var(--goldl);font-weight:700;border-bottom:1px solid rgba(227,200,120,.5)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid #e2eee6;border-radius:16px;margin-bottom:12px;padding:0 22px}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.05rem;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--forest);font-size:1.4rem;font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--bmuted);padding:0 0 20px}
+
+/* final cta */
+.cta{margin:76px 0 90px;border-radius:30px;overflow:hidden;position:relative;background:var(--pine);color:#fff}
+.cta img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.cta .inner{position:relative;padding:60px 46px;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#d7f0e0;max-width:600px;margin:0 auto 28px}
+
+/* ===== Primary site footer ===== */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.72);position:relative;font-family:Inter,sans-serif}
+.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:40px;padding:64px 20px 48px}
+.footer-brand{font-weight:700;font-size:1.6rem;color:#f5f5f5;letter-spacing:-.01em}
+.footer-grid p{font-size:.92rem;line-height:1.65;margin:14px 0;color:rgba(255,255,255,.6);max-width:320px}
+.footer-grid h4{color:#fff;font-size:.95rem;margin-bottom:16px;font-weight:600}
+.footer-grid ul{list-style:none}
+.footer-grid li{margin-bottom:10px}
+.footer-grid ul a{color:rgba(255,255,255,.62);font-size:.92rem}
+.footer-grid ul a:hover{color:#fff}
+.footer-contact{font-size:.92rem;color:rgba(255,255,255,.62);line-height:1.9}
+.footer-contact a{color:rgba(255,255,255,.85)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.09)}
+.footer-bottom .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;padding-bottom:20px;font-size:.86rem;color:rgba(255,255,255,.5)}
+.footer-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+.footer-bottom a{color:rgba(255,255,255,.62)}
+.footer-bottom a:hover{color:#fff}
+
+/* sticky mobile download */
+.mobile-bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(13,44,36,.96);backdrop-filter:blur(8px);border:1px solid rgba(227,200,120,.4);border-radius:18px;padding:12px 14px;align-items:center;gap:12px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.mobile-bar img{width:44px;height:44px;border-radius:12px}
+.mobile-bar .t{color:#fff;font-weight:700;line-height:1.3;font-size:.98rem;flex:1}
+.mobile-bar .t span{display:block;color:#9fc9b2;font-weight:400;font-size:.8rem}
+.mobile-bar a{background:var(--gold);color:#231a04;font-weight:700;padding:11px 20px;border-radius:12px;white-space:nowrap}
+
+@media(max-width:1020px){
+  .main-nav{display:none}
+  .hamburger{display:flex}
+  .hero .container{grid-template-columns:1fr;gap:56px;padding:54px 20px 76px;text-align:left}
+  .hero-visual{justify-self:center}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .topbar .back span{display:none}
+  .brand{font-size:1.28rem}
+  .btn-login{padding:8px 13px;font-size:.84rem}
+  .chip-a{left:-8px;top:14px}
+  .chip-b{right:-6px;bottom:110px}
+  .chip-c{left:2px}
+  .plan-cards,.install-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .privacy{grid-template-columns:1fr;padding:34px 26px}
+  .cta .inner{padding:46px 24px}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .mobile-bar{display:flex}
+  body{padding-bottom:86px}
+  section{padding-top:58px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <img src="amanat-logo.png" alt="আমানত লোগো">
-  <div><b>আমানত</b><span>সঞ্চয় চ্যালেঞ্জ ২০২৭</span></div>
+
+<!-- Primary website topbar -->
+<div class="topbar">
+  <div class="container">
+    <a class="back" href="https://ibrahimmonir.com"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back to</span>&nbsp;ibrahimmonir.com</a>
+    <a class="mail" href="mailto:hello@ibrahimmonir.com">hello@ibrahimmonir.com</a>
+  </div>
+</div>
+
+<!-- Primary website header -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="https://ibrahimmonir.com" aria-label="Ibrahim Monir — Home">Ibrahim Monir</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="https://ibrahimmonir.com/">Home</a>
+      <a href="https://ibrahimmonir.com/services">Services</a>
+      <a href="https://ibrahimmonir.com/works">Works</a>
+      <a href="https://ibrahimmonir.com/products">Products</a>
+      <a href="https://ibrahimmonir.com/pricing">Pricing</a>
+      <a href="https://ibrahimmonir.com/blog">Blog</a>
+      <a href="https://ibrahimmonir.com/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-login" href="https://ibrahimmonir.com/login">Client Login</a>
+      <button class="hamburger" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="https://ibrahimmonir.com/">Home</a>
+    <a href="https://ibrahimmonir.com/services">Services</a>
+    <a href="https://ibrahimmonir.com/works">Works</a>
+    <a href="https://ibrahimmonir.com/products">Products</a>
+    <a href="https://ibrahimmonir.com/pricing">Pricing</a>
+    <a href="https://ibrahimmonir.com/blog">Blog</a>
+    <a href="https://ibrahimmonir.com/contact">Contact</a>
+    <a href="https://ibrahimmonir.com/login">Client Login</a>
+  </nav>
 </header>
+
+<!-- Hero -->
 <div class="hero">
-  <img src="amanat-logo.png" alt="আমানত">
-  <h1>আমানত</h1>
-  <div class="sub">আজ মাত্র ৳১, কাল ৳২... — বছরে ৳৬৬,৭৯৫</div>
-  <p>৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ: দিন ১ = ৳১, দিন ২ = ৳২ … দিন ৩৬৫ = ৳৩৬৫।
-     যেকোনো পরিমাণ জমা দিলে অ্যাপ নিজে খালি দিনগুলোতে ভাগ করে দেবে — টাকা কখনো হারাবে না।</p>
-  <a class="btn" href="amanat.apk" download>অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করো</a>
-  <div class="note">ভার্সন ৩.৩ • মাত্র ~৫০০ KB • Android 7+ • অফলাইন, ইন্টারনেট লাগে না</div>
+  <div class="container">
+    <div>
+      <span class="eyebrow"><img src="amanat-logo.png" alt=""> আমানত · সঞ্চয় চ্যালেঞ্জ ২০২৭</span>
+      <h1>আজ মাত্র <span class="gold">৳১</span> দিয়ে<br>শুরু করো সঞ্চয়</h1>
+      <div class="sub">কাল ৳২, পরশু ৳৩… বছরে ৳৬৬,৭৯৫</div>
+      <p class="lead">৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ: দিন ১ = ৳১, দিন ২ = ৳২ … দিন ৩৬৫ = ৳৩৬৫। যেকোনো পরিমাণ জমা দিলে অ্যাপ নিজে খালি দিনগুলোতে ভাগ করে দেবে — টাকা কখনো হারাবে না, হিসাবও কখনো এলোমেলো হবে না।</p>
+      <div class="hero-cta">
+        <a class="btn-download" href="amanat.apk" download>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করো
+        </a>
+        <a class="btn-ghost" href="#how">কীভাবে কাজ করে দেখো</a>
+      </div>
+      <div class="hero-meta">
+        <span>ভার্সন ৩.৩</span><span>মাত্র ~৫০০ KB</span><span>Android 7+</span><span>অফলাইন — ইন্টারনেট লাগে না</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="chip chip-a">৳১<small>আজকের জমা</small></div>
+      <div class="chip chip-b">৩৬৫ দিন<small>পুরো চ্যালেঞ্জ</small></div>
+      <div class="chip chip-c">৳৬৬,৭৯৫<small>বছর শেষে মোট</small></div>
+      <div class="phone"><img src="screenshot-home.png" alt="আমানত অ্যাপের হোম স্ক্রিন"></div>
+    </div>
+  </div>
 </div>
-<section>
-  <h2>কীভাবে কাজ করে?</h2>
-  <p class="lead">মূল প্ল্যান দিনের নম্বর অনুযায়ী: আজ ৳১, কাল ৳২ … শেষ দিনে ৳৩৬৫ — জানুয়ারিতে মাত্র ৳৪৯৬, শুরুটা খুব সহজ।
-     চাইলে বিকল্প সমান কিস্তি প্ল্যানও আছে: প্রতিদিন ৳১৮৩ × ৩৬৫ = ৳৬৬,৭৯৫, মাসে প্রায় ৳৫,৫০০, বছর শেষে বাড়তি চাপ নেই।</p>
-  <div class="steps">
-    <div class="card step"><div class="num">১</div><h3>অ্যাপ ইনস্টল করো</h3><p>উপরের বাটন থেকে amanat.apk ডাউনলোড করে ইনস্টল করো।</p></div>
-    <div class="card step"><div class="num">২</div><h3>প্ল্যান বেছে নাও</h3><p>দিনের নম্বর অনুযায়ী মূল প্ল্যান (আজ ৳১ থেকে শুরু), অথবা সমান কিস্তি ৳১৮৩/দিন — লক্ষ্য আর রিমাইন্ডার সময় সেট করো।</p></div>
-    <div class="card step"><div class="num">৩</div><h3>প্রতিদিন জমা দাও</h3><p>পরিমাণ দিলেই অ্যাপ দিনগুলোতে ভাগ করে চিহ্নিত করবে। স্ট্রিক ধরে রাখো!</p></div>
-    <div class="card step"><div class="num">৪</div><h3>বছর শেষে ৳৬৬,৭৯৫</h3><p>৩৬৫ দিন সম্পূর্ণ হলে সার্টিফিকেট শেয়ার করে উদ্‌যাপন করো।</p></div>
+
+<!-- How it works -->
+<section id="how">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">কীভাবে কাজ করে</div>
+      <h2>শুরুটা এত সহজ যে অজুহাতই থাকবে না</h2>
+      <p>মূল প্ল্যান দিনের নম্বর অনুযায়ী — জানুয়ারি পুরো মাসে মাত্র ৳৪৯৬। অভ্যাসটা গড়ে ওঠার পর পরিমাণ ধীরে ধীরে বাড়ে, টেরই পাবে না।</p>
+    </div>
+    <div class="plan-cards reveal">
+      <div class="plan main">
+        <span class="tag">মূল প্ল্যান</span>
+        <h3>দিনের নম্বর অনুযায়ী</h3>
+        <p>আজ ৳১, কাল ৳২, পরশু ৳৩… প্রতিদিন মাত্র ১ টাকা করে বাড়ে। বছরের শেষ দিনে ৳৩৬৫।</p>
+        <div class="big">জানুয়ারি মাত্র ৳৪৯৬</div>
+        <p>পুরো বছর শেষে মোট ৳৬৬,৭৯৫</p>
+      </div>
+      <div class="plan alt">
+        <span class="tag">বিকল্প প্ল্যান</span>
+        <h3>সমান কিস্তি</h3>
+        <p>প্রতিদিন একই পরিমাণ পছন্দ হলে এই প্ল্যান: মাসে প্রায় ৳৫,৫০০, বছর শেষে বাড়তি চাপ নেই।</p>
+        <div class="big">৳১৮৩ × ৩৬৫ দিন</div>
+        <p>মোট সেই একই ৳৬৬,৭৯৫</p>
+      </div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="num">১</div><h3>অ্যাপ ইনস্টল করো</h3><p>এই পেজের বাটন থেকে amanat.apk ডাউনলোড করে ইনস্টল করো।</p></div>
+      <div class="step"><div class="num">২</div><h3>প্ল্যান বেছে নাও</h3><p>দিনের নম্বর অনুযায়ী মূল প্ল্যান, অথবা সমান কিস্তি ৳১৮৩/দিন — লক্ষ্য আর রিমাইন্ডারের সময় সেট করো।</p></div>
+      <div class="step"><div class="num">৩</div><h3>প্রতিদিন জমা দাও</h3><p>পরিমাণ দিলেই অ্যাপ দিনগুলোতে ভাগ করে চিহ্নিত করবে। স্ট্রিক ধরে রাখো!</p></div>
+      <div class="step"><div class="num">৪</div><h3>বছর শেষে ৳৬৬,৭৯৫</h3><p>৩৬৫ দিন সম্পূর্ণ হলে সার্টিফিকেট শেয়ার করে উদ্‌যাপন করো।</p></div>
+    </div>
   </div>
 </section>
+
+<!-- Month table -->
 <section>
-  <h2>ফিচার</h2>
-  <p class="lead">ছোট অ্যাপ, কিন্তু সঞ্চয়ের অভ্যাস ধরে রাখার সবকিছুই আছে।</p>
-  <div class="grid">
-    <div class="card"><h3>💡 Suggested amount</h3><p>আজ কত জমা দেবে অ্যাপই বলে দেবে। পিছিয়ে গেলে catch-up প্ল্যানও হিসাব করে দেবে।</p></div>
-    <div class="card"><h3>🔥 স্ট্রিক ও মাইলস্টোন</h3><p>টানা জমার স্ট্রিক, ৭/৩০/১০০/৩৬৫ দিনের ব্যাজ আর উদ্‌যাপন।</p></div>
-    <div class="card"><h3>🔔 স্মার্ট রিমাইন্ডার</h3><p>জমা বাকি থাকলেই দিনে একবার মনে করাবে। সাপ্তাহিক হিসাব আর মাসিক ব্যাকআপ রিমাইন্ডারও আছে।</p></div>
-    <div class="card"><h3>🔒 PIN ও ফিঙ্গারপ্রিন্ট</h3><p>টাকার হিসাব অন্য কেউ দেখতে পারবে না। ডেটা শুধু তোমার ফোনেই থাকে।</p></div>
-    <div class="card"><h3>👨‍👩‍👧 পরিবারের প্রোফাইল</h3><p>এক ফোনে ৩ জনের আলাদা আলাদা চ্যালেঞ্জ, হিসাব মিশবে না।</p></div>
-    <div class="card"><h3>📤 রিপোর্ট কার্ড</h3><p>মাসের সঞ্চয়ের সুন্দর কার্ড WhatsApp/Facebook-এ শেয়ার করো।</p></div>
-    <div class="card"><h3>🏠 হোম স্ক্রিন উইজেট</h3><p>ফোন না খুলেই দেখো আজকের জমা বাকি কিনা, স্ট্রিক কত।</p></div>
-    <div class="card"><h3>🌙 ডার্ক মোড ও English</h3><p>বাংলা/English দুটোই, ডার্ক মোডসহ।</p></div>
-    <div class="card"><h3>☁️ Google Drive Sync</h3><p>একাধিক ফোনে একই হিসাব — তোমার নিজের Drive folder দিয়ে, ডেভেলপার দেখতে পাবে না। বন্ধ রাখলে পুরোপুরি অফলাইন।</p></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">মাস অনুযায়ী হিসাব</div>
+      <h2>কোন মাসে কত জমবে, আগেই জেনে নাও</h2>
+      <p>মূল (দিনের নম্বর) প্ল্যানে ২০২৭ সালের প্রতিটি মাসের জমা আর চলমান মোট। শুরুতে হালকা, শেষে গিয়ে জমে উঠবে আসল টাকাটা।</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="months">
+        <thead><tr><th>মাস</th><th>দিন</th><th style="width:26%">অগ্রগতি</th><th class="amt">এই মাসে</th><th class="cum">মোট জমা</th></tr></thead>
+        <tbody>
+          <tr><td>জানুয়ারি</td><td>১–৩১</td><td><div class="bar"><i style="width:1%"></i></div></td><td class="amt">৳৪৯৬</td><td class="cum">৳৪৯৬</td></tr>
+          <tr><td>ফেব্রুয়ারি</td><td>৩২–৫৯</td><td><div class="bar"><i style="width:3%"></i></div></td><td class="amt">৳১,২৭৪</td><td class="cum">৳১,৭৭০</td></tr>
+          <tr><td>মার্চ</td><td>৬০–৯০</td><td><div class="bar"><i style="width:6%"></i></div></td><td class="amt">৳২,৩২৫</td><td class="cum">৳৪,০৯৫</td></tr>
+          <tr><td>এপ্রিল</td><td>৯১–১২০</td><td><div class="bar"><i style="width:11%"></i></div></td><td class="amt">৳৩,১৬৫</td><td class="cum">৳৭,২৬০</td></tr>
+          <tr><td>মে</td><td>১২১–১৫১</td><td><div class="bar"><i style="width:17%"></i></div></td><td class="amt">৳৪,২১৬</td><td class="cum">৳১১,৪৭৬</td></tr>
+          <tr><td>জুন</td><td>১৫২–১৮১</td><td><div class="bar"><i style="width:25%"></i></div></td><td class="amt">৳৪,৯৯৫</td><td class="cum">৳১৬,৪৭১</td></tr>
+          <tr><td>জুলাই</td><td>১৮২–২১২</td><td><div class="bar"><i style="width:34%"></i></div></td><td class="amt">৳৬,১০৭</td><td class="cum">৳২২,৫৭৮</td></tr>
+          <tr><td>আগস্ট</td><td>২১৩–২৪৩</td><td><div class="bar"><i style="width:44%"></i></div></td><td class="amt">৳৭,০৬৮</td><td class="cum">৳২৯,৬৪৬</td></tr>
+          <tr><td>সেপ্টেম্বর</td><td>২৪৪–২৭৩</td><td><div class="bar"><i style="width:56%"></i></div></td><td class="amt">৳৭,৭৫৫</td><td class="cum">৳৩৭,৪০১</td></tr>
+          <tr><td>অক্টোবর</td><td>২৭৪–৩০৪</td><td><div class="bar"><i style="width:69%"></i></div></td><td class="amt">৳৮,৯৫৯</td><td class="cum">৳৪৬,৩৬০</td></tr>
+          <tr><td>নভেম্বর</td><td>৩০৫–৩৩৪</td><td><div class="bar"><i style="width:84%"></i></div></td><td class="amt">৳৯,৫৮৫</td><td class="cum">৳৫৫,৯৪৫</td></tr>
+          <tr><td>ডিসেম্বর</td><td>৩৩৫–৩৬৫</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="amt">৳১০,৮৫০</td><td class="cum">৳৬৬,৭৯৫</td></tr>
+          <tr class="total"><td colspan="3">পুরো বছর</td><td class="amt">৳৬৬,৭৯৫</td><td class="cum">৩৬৫ দিন</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
+
+<!-- Features -->
 <section>
-  <h2>অ্যাপের ভিতরটা</h2>
-  <p class="lead">পরিষ্কার বাংলা ইন্টারফেস, বড় সংখ্যা, এক নজরে সব হিসাব।</p>
-  <div class="shots">
-    <img src="screenshot-home.png" alt="আমানত হোম স্ক্রিন">
-    <img src="screenshot-calendar.png" alt="আমানত ক্যালেন্ডার">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="kicker">ফিচার</div>
+      <h2>ছোট অ্যাপ, অভ্যাস ধরে রাখার সবকিছু</h2>
+      <p>মাত্র ~৫০০ KB-র অ্যাপে সঞ্চয়ের অভ্যাস গড়ার যা যা লাগে, সবই আছে — বাড়তি কিছু নেই।</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>Suggested amount</h3><p>আজ কত জমা দেবে অ্যাপই বলে দেবে। পিছিয়ে গেলে catch-up প্ল্যানও হিসাব করে দেবে।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.4-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.7-1.6-2-3-1.2 1.4-2 3.2-2 5 0 3.7 3.6 10 8 10z"/></svg></div><h3>স্ট্রিক ও মাইলস্টোন</h3><p>টানা জমার স্ট্রিক, ৭/৩০/১০০/৩৬৫ দিনের ব্যাজ আর উদ্‌যাপন।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3>স্মার্ট রিমাইন্ডার</h3><p>জমা বাকি থাকলেই দিনে একবার মনে করাবে। সাপ্তাহিক হিসাব আর মাসিক ব্যাকআপ রিমাইন্ডারও আছে।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>PIN ও ফিঙ্গারপ্রিন্ট</h3><p>টাকার হিসাব অন্য কেউ দেখতে পারবে না। ডেটা শুধু তোমার ফোনেই থাকে।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>পরিবারের প্রোফাইল</h3><p>এক ফোনে ৩ জনের আলাদা আলাদা চ্যালেঞ্জ, হিসাব মিশবে না।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg></div><h3>রিপোর্ট কার্ড</h3><p>মাসের সঞ্চয়ের সুন্দর কার্ড WhatsApp/Facebook-এ শেয়ার করো।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div><h3>হোম স্ক্রিন উইজেট</h3><p>ফোন না খুলেই দেখো আজকের জমা বাকি কিনা, স্ট্রিক কত।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div><h3>ডার্ক মোড ও English</h3><p>বাংলা/English দুটোই, ডার্ক মোডসহ।</p></div>
+      <div class="feat"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6 1.6A4 4 0 0 0 6.5 19z"/></svg></div><h3>Google Drive Sync</h3><p>একাধিক ফোনে একই হিসাব — তোমার নিজের Drive folder দিয়ে, ডেভেলপার দেখতে পাবে না। বন্ধ রাখলে পুরোপুরি অফলাইন।</p></div>
+    </div>
   </div>
 </section>
+
+<!-- Gallery -->
+<div class="gallery">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="kicker">অ্যাপের ভিতরটা</div>
+      <h2>পরিষ্কার বাংলা ইন্টারফেস</h2>
+      <p>বড় সংখ্যা, এক নজরে সব হিসাব — বয়স্কদের জন্যও সহজ।</p>
+    </div>
+    <div class="shots reveal">
+      <figure class="shot"><div class="frame"><img src="screenshot-home.png" alt="আমানত হোম স্ক্রিন" loading="lazy"></div><figcaption>হোম<span>আজকের জমা আর অগ্রগতি এক নজরে</span></figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="screenshot-calendar.png" alt="আমানত ক্যালেন্ডার" loading="lazy"></div><figcaption>ক্যালেন্ডার<span>৩৬৫ দিনের পুরো ছবি একসাথে</span></figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="screenshot-history.png" alt="আমানত ইতিহাস ও রিপোর্ট" loading="lazy"></div><figcaption>ইতিহাস<span>মাসের রিপোর্ট আর শেয়ার কার্ড</span></figcaption></figure>
+      <figure class="shot"><div class="frame"><img src="screenshot-onboarding.png" alt="আমানত শুরু করার স্ক্রিন" loading="lazy"></div><figcaption>শুরু<span>প্ল্যান বেছে নিয়েই যাত্রা শুরু</span></figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<!-- Install + QR -->
 <section>
-  <h2>ইনস্টল নির্দেশনা</h2>
-  <ol class="install">
-    <li>উপরের বাটন থেকে <b>amanat.apk</b> ডাউনলোড করো।</li>
-    <li>ফাইলটিতে tap করো। “Install unknown apps” চাইলে ব্রাউজার/Files-এর জন্য অনুমতি দাও।</li>
-    <li>Play Protect সতর্কবার্তা এলে <b>More details → Install anyway</b> চাপ দাও (অ্যাপটি Play Store-এর বাইরে থেকে দেওয়া বলে এই বার্তা আসে)।</li>
-    <li>অ্যাপ খুলে প্ল্যান, লক্ষ্য আর রিমাইন্ডার সময় সেট করলেই শুরু!</li>
-    <li>আপডেট এলে নতুন amanat.apk আগেরটির উপরেই ইনস্টল হবে — ডেটা মুছবে না।</li>
-  </ol>
-</section>
-<section class="qr">
-  <h2>QR স্ক্যান করে ডাউনলোড</h2>
-  <p class="lead">বন্ধুর ফোনে ক্যামেরা দিয়ে স্ক্যান করলেই এই পেজ খুলবে।</p>
-  <img src="amanat-qr.png" alt="amanat QR code">
-  <p style="color:var(--muted);margin-top:10px">ibrahimmonir.com/amanat</p>
-</section>
-<section>
-  <div class="privacy">
-    <h2>🔒 তোমার ডেটা তোমার ফোনেই</h2>
-    <p>আমানত অ্যাপে ইন্টারনেট অনুমতি নেই, কোনো অ্যাকাউন্ট নেই। জমার হিসাব আমরা পাই না, দেখতেও পাই না।
-       ঐচ্ছিক Drive Sync চালু করলে ডেটা তোমার নিজের Google Drive-এই যায়; বন্ধ রাখলে সব ফোনেই থাকে।</p>
-    <p style="margin-top:10px"><a href="/amanat-privacy">গোপনীয়তা নীতি পড়ো</a></p>
+  <div class="container">
+    <div class="install-grid">
+      <div class="reveal">
+        <div class="kicker">ইনস্টল নির্দেশনা</div>
+        <h2>এক মিনিটেই ইনস্টল</h2>
+        <ol class="install" style="margin-top:26px">
+          <li>এই পেজের বাটন থেকে <b>amanat.apk</b> ডাউনলোড করো।</li>
+          <li>ফাইলটিতে tap করো। “Install unknown apps” চাইলে ব্রাউজার/Files-এর জন্য অনুমতি দাও।</li>
+          <li>Play Protect সতর্কবার্তা এলে <b>More details → Install anyway</b> চাপ দাও (অ্যাপটি Play Store-এর বাইরে থেকে দেওয়া বলে এই বার্তা আসে)।</li>
+          <li>অ্যাপ খুলে প্ল্যান, লক্ষ্য আর রিমাইন্ডারের সময় সেট করলেই শুরু!</li>
+          <li>আপডেট এলে নতুন amanat.apk আগেরটির উপরেই ইনস্টল হবে — ডেটা মুছবে না।</li>
+        </ol>
+      </div>
+      <div class="qr-card reveal">
+        <h3 style="font-size:1.3rem">QR স্ক্যান করে ডাউনলোড</h3>
+        <img class="qr" src="amanat-qr.png" alt="amanat QR code">
+        <div class="url">ibrahimmonir.com/amanat</div>
+        <p>বন্ধুর ফোনে ক্যামেরা দিয়ে স্ক্যান করলেই এই পেজ খুলবে। পরিবারের সবাইকে পাঠিয়ে দাও — একসাথে চ্যালেঞ্জটা আরও মজার।</p>
+      </div>
+    </div>
   </div>
 </section>
-<footer>
-  <b>Ibrahim Khalil (Monir)</b><br>
-  Web Developer, Tech Entrepreneur<br>
-  <a href="https://ibrahimmonir.com">ibrahimmonir.com</a>
+
+<!-- Privacy -->
+<section>
+  <div class="container">
+    <div class="privacy reveal">
+      <div class="shield"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div>
+      <div>
+        <h2>তোমার ডেটা তোমার ফোনেই</h2>
+        <p>আমানত অ্যাপে ইন্টারনেট অনুমতি নেই, কোনো অ্যাকাউন্ট নেই। জমার হিসাব আমরা পাই না, দেখতেও পাই না। ঐচ্ছিক Drive Sync চালু করলে ডেটা তোমার নিজের Google Drive-এই যায়; বন্ধ রাখলে সব ফোনেই থাকে।</p>
+        <p style="margin-top:12px"><a href="/amanat-privacy">গোপনীয়তা নীতি পড়ো →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="kicker">সাধারণ প্রশ্ন</div>
+      <h2>যা যা জানতে চাইতে পারো</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>ইনস্টলের সময় Play Protect সতর্কবার্তা আসছে কেন?</summary><p>অ্যাপটি এখনো Play Store-এ নেই, সরাসরি এই ওয়েবসাইট থেকে দেওয়া হচ্ছে — তাই Android এই বার্তা দেখায়। <b>More details → Install anyway</b> চাপ দিলেই ইনস্টল হবে। অ্যাপে ইন্টারনেট অনুমতিই নেই, তাই ডেটা বাইরে যাওয়ার সুযোগ নেই।</p></details>
+      <details><summary>আমার জমার হিসাব কি নিরাপদ? কেউ দেখতে পাবে?</summary><p>সব হিসাব তোমার ফোনের ভিতরেই থাকে, কোনো সার্ভারে যায় না। চাইলে PIN ও ফিঙ্গারপ্রিন্ট লক চালু করে রাখতে পারো, যাতে ফোন হাতে পেলেও কেউ হিসাব দেখতে না পারে।</p></details>
+      <details><summary>আপডেট ইনস্টল করলে আগের হিসাব মুছে যাবে?</summary><p>না। নতুন amanat.apk আগেরটির উপরেই ইনস্টল হয়, সব জমা আর স্ট্রিক ঠিকঠাক থাকে। শুধু অ্যাপ আনইনস্টল করলে বা ফোনের ডেটা ক্লিয়ার করলে হিসাব মুছবে — তাই মাঝে মাঝে ব্যাকআপ নিয়ে রাখা ভালো, অ্যাপ নিজেই মাসে একবার মনে করিয়ে দেয়।</p></details>
+      <details><summary>Google Drive Sync কি বাধ্যতামূলক?</summary><p>একদমই না, এটি সম্পূর্ণ ঐচ্ছিক এবং ডিফল্টভাবে বন্ধ থাকে। একাধিক ফোনে একই হিসাব রাখতে চাইলেই শুধু চালু করো — তখন ডেটা তোমার নিজের Drive folder-এ যায়, ডেভেলপার সেটি দেখতে পায় না।</p></details>
+      <details><summary>iPhone-এ চলবে?</summary><p>এখনো না — আমানত আপাতত শুধু Android (7+) এর জন্য। iPhone সংস্করণের পরিকল্পনা আছে; ততদিন পরিবারের Android ফোনে চ্যালেঞ্জটা শুরু করে দিতে পারো।</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<div class="container">
+  <div class="cta reveal">
+    <img class="bg" src="feature-graphic.png" alt="" loading="lazy">
+    <div class="inner">
+      <h2>আজকের ৳১-টাই হোক<br>বছরের সেরা সিদ্ধান্ত</h2>
+      <p>এক বছর পর আজকের দিনটার কথা মনে পড়বে — যেদিন মাত্র ১ টাকা দিয়ে শুরু করেছিলে। দেরি না করে এখনই ডাউনলোড করো।</p>
+      <a class="btn-download" href="amanat.apk" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        amanat.apk ডাউনলোড করো
+      </a>
+      <div class="hero-meta" style="justify-content:center"><span>ভার্সন ৩.৩</span><span>~৫০০ KB</span><span>Android 7+</span><span>সম্পূর্ণ ফ্রি</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Primary website footer -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="https://ibrahimmonir.com">Ibrahim Monir</a>
+      <p>Full-stack developer crafting premium WordPress, Laravel &amp; Next.js solutions for businesses worldwide.</p>
+      <div class="footer-contact">
+        Dhaka, Bangladesh<br>
+        <a href="mailto:hello@ibrahimmonir.com">hello@ibrahimmonir.com</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="https://ibrahimmonir.com/">Home</a></li>
+        <li><a href="https://ibrahimmonir.com/services">Services</a></li>
+        <li><a href="https://ibrahimmonir.com/works">Works</a></li>
+        <li><a href="https://ibrahimmonir.com/blog">Blog</a></li>
+        <li><a href="https://ibrahimmonir.com/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="https://ibrahimmonir.com/services/wordpress-development">WordPress Development</a></li>
+        <li><a href="https://ibrahimmonir.com/services/ecommerce-solutions">E-Commerce Solutions</a></li>
+        <li><a href="https://ibrahimmonir.com/services/laravel-development">Laravel Development</a></li>
+        <li><a href="https://ibrahimmonir.com/services/nextjs-react-apps">Next.js &amp; React Apps</a></li>
+        <li><a href="https://ibrahimmonir.com/services/saas-platforms">SaaS Platforms</a></li>
+        <li><a href="https://ibrahimmonir.com/services/api-development">API Development</a></li>
+        <li><a href="https://ibrahimmonir.com/services/plugins-themes">Plugins &amp; Themes</a></li>
+        <li><a href="https://ibrahimmonir.com/services/business-systems">Business Systems</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="https://ibrahimmonir.com/products">Themes</a></li>
+        <li><a href="https://ibrahimmonir.com/products">Plugins</a></li>
+        <li><a href="https://ibrahimmonir.com/products">Systems</a></li>
+        <li><a href="https://ibrahimmonir.com/pricing">Pricing</a></li>
+        <li><a href="https://ibrahimmonir.com/amanat">আমানত অ্যাপ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© <span id="year">2027</span> Ibrahim Monir. All rights reserved.</span>
+      <nav>
+        <a href="https://ibrahimmonir.com/faq">FAQ</a>
+        <a href="https://ibrahimmonir.com/privacy">Privacy Policy</a>
+        <a href="https://ibrahimmonir.com/terms">Terms of Service</a>
+        <a href="https://ibrahimmonir.com/contact">Contact</a>
+      </nav>
+    </div>
+  </div>
 </footer>
+
+<!-- Sticky mobile download bar -->
+<div class="mobile-bar">
+  <img src="amanat-logo.png" alt="">
+  <div class="t">আমানত — সঞ্চয় চ্যালেঞ্জ<span>আজ ৳১, বছরে ৳৬৬,৭৯৫ · ~৫০০ KB</span></div>
+  <a href="amanat.apk" download>ডাউনলোড</a>
 </div>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
 </body>
 </html>
