@@ -36,6 +36,7 @@ class WorksTable
                     'SaaS'       => 'SaaS',
                     'Plugin'     => 'Plugin',
                     'API'        => 'API',
+                    'App'        => 'App',
                     'Other'      => 'Other',
                 ]),
                 TernaryFilter::make('is_featured')->label('Featured'),
