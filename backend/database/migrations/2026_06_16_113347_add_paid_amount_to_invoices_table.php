@@ -14,8 +14,11 @@ return new class extends Migration
             $table->string('sent_at')->nullable()->after('paid_at');
         });
 
-        // Extend the status enum to include 'partial'
-        DB::statement("ALTER TABLE invoices MODIFY COLUMN status ENUM('pending','partial','paid','overdue','cancelled') DEFAULT 'pending'");
+        // Extend the status enum to include 'partial' (MySQL-only syntax;
+        // sqlite test DBs store status as a plain string).
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+            DB::statement("ALTER TABLE invoices MODIFY COLUMN status ENUM('pending','partial','paid','overdue','cancelled') DEFAULT 'pending'");
+        }
     }
 
     public function down(): void
@@ -24,6 +27,8 @@ return new class extends Migration
             $table->dropColumn(['paid_amount', 'sent_at']);
         });
 
-        DB::statement("ALTER TABLE invoices MODIFY COLUMN status ENUM('pending','paid','overdue','cancelled') DEFAULT 'pending'");
+        if (in_array(DB::getDriverName(), ['mysql', 'mariadb'], true)) {
+            DB::statement("ALTER TABLE invoices MODIFY COLUMN status ENUM('pending','paid','overdue','cancelled') DEFAULT 'pending'");
+        }
     }
 };

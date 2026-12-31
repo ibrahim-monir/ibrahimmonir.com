@@ -41,6 +41,12 @@ class ContentImport extends Command
         try {
             DB::transaction(function () use ($tables, $mirror, &$upserted, &$deleted) {
                 foreach ($tables as $table => $rows) {
+                    // Outreach tables are operational data — never import them
+                    // from content sync, even if a stale file contains them.
+                    if (str_starts_with($table, 'outreach_')) {
+                        $this->line("  skip {$table} (outreach operational data)");
+                        continue;
+                    }
                     if (! Schema::hasTable($table)) {
                         $this->line("  skip {$table} (no such table)");
                         continue;
