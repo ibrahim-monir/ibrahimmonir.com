@@ -7,16 +7,15 @@ const categories = ["All", "Android App", "WordPress", "WooCommerce"];
 
 // Ibrahim's own plugins. `href` is the public repo; without one, "Get It"
 // goes to the contact page.
-// Feature images live in the site's Media Library (Admin → Media).
-const IMG = "/storage/media/2026/11";
+// Product banners live in docroot/products-img/ (uploaded via cPanel).
 
 const products: { title: string; category: string; price: string; desc: string; tags: string[]; href?: string; image: string }[] = [
   { title: "Amanat — Savings Challenge App (আমানত)", category: "Android App", price: "Free", desc: "365-day savings challenge: save ৳1 on day 1, ৳2 on day 2... ৳66,795 in a year. Fully offline Bangla UI, smart reminders, streaks, family profiles and optional Google Drive sync.", tags: ["Android", "Offline-first", "Bangla UI"], href: "/amanat", image: "/amanat/feature-graphic.png" },
-  { title: "Smart Blogger Toolkit",      category: "WordPress",   price: "Free", desc: "Modular toolkit for bloggers: reading time, SEO basics, auto table of contents, related posts, Rank Math integration and a redirect manager.", tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-blogger-toolkit", image: `${IMG}/smart-blogger-toolkit.jpg` },
-  { title: "Smart WP Migration",         category: "WordPress",   price: "Free", desc: "Back up, export and import a full WordPress site (database + files) as a single .wpress package.",                                            tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-wp-migration", image: `${IMG}/smart-wp-migration.jpg` },
-  { title: "Ultra Addons for Side Cart", category: "WooCommerce", price: "Free", desc: "10+ add-ons for the WooCommerce side cart: extra cart features and upsells.",                                                                 tags: ["WooCommerce", "PHP", "JS"], href: "https://github.com/ibrahim-monir/Ultra-Addons-for-Side-Cart-Woocommerce", image: `${IMG}/ultra-addons-side-cart.jpg` },
-  { title: "BOGO Offer with Badge",      category: "WooCommerce", price: "Free", desc: "Buy-one-get-one offers with product badges that highlight the deal on shop and product pages.",                                         tags: ["WooCommerce", "PHP"], href: "https://github.com/ibrahim-monir/bogo-offer-with-badge", image: `${IMG}/bogo-offer-badge.jpg` },
-  { title: "Smart FSFSP",                category: "WooCommerce", price: "Ask",  desc: "Free-shipping rules for WooCommerce with an admin settings screen: set thresholds and conditions without code.",                        tags: ["WooCommerce", "PHP"], image: `${IMG}/smart-fsfsp.jpg` },
+  { title: "Smart Blogger Toolkit",      category: "WordPress",   price: "Free", desc: "Modular toolkit for bloggers: reading time, SEO basics, auto table of contents, related posts, Rank Math integration and a redirect manager.", tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-blogger-toolkit", image: "/products-img/smart-blogger-toolkit-banner.jpg" },
+  { title: "Smart WP Migration",         category: "WordPress",   price: "Free", desc: "Back up, export and import a full WordPress site (database + files) as a single .wpress package.",                                            tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-wp-migration", image: "/products-img/smart-wp-migration-banner.jpg" },
+  { title: "Ultra Addons for Side Cart", category: "WooCommerce", price: "Free", desc: "10+ add-ons for the WooCommerce side cart: extra cart features and upsells.",                                                                 tags: ["WooCommerce", "PHP", "JS"], href: "https://github.com/ibrahim-monir/Ultra-Addons-for-Side-Cart-Woocommerce", image: "/products-img/ultra-addons-side-cart-banner.jpg" },
+  { title: "BOGO Offer with Badge",      category: "WooCommerce", price: "Free", desc: "Buy-one-get-one offers with product badges that highlight the deal on shop and product pages.",                                         tags: ["WooCommerce", "PHP"], href: "https://github.com/ibrahim-monir/bogo-offer-with-badge", image: "/products-img/bogo-offer-badge-banner.jpg" },
+  { title: "Smart FSFSP",                category: "WooCommerce", price: "Ask",  desc: "Free-shipping rules for WooCommerce with an admin settings screen: set thresholds and conditions without code.",                        tags: ["WooCommerce", "PHP"], image: "/products-img/smart-fsfsp-banner.jpg" },
 ];
 
 export default function ProductsClient() {
