@@ -158,6 +158,23 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
 .faq details[open] summary::after{content:"–"}
 .faq details p{color:var(--bmuted);padding:0 0 20px}
 
+
+/* community */
+.community{margin:64px 0 0;background:linear-gradient(150deg,#0a241d,var(--pine) 55%,#123c2f);border-radius:30px;padding:52px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.community::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.community>*{position:relative;z-index:1}
+.community .eyebrow{margin-bottom:16px}
+.community h2{color:#fff;margin:0 0 10px}
+.community p{color:#cfe9da;max-width:620px;margin:0 auto 30px}
+.community-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn-fb{display:inline-flex;align-items:center;gap:11px;background:#1877f2;color:#fff;font-weight:700;font-size:1.05rem;padding:15px 28px;border-radius:14px;box-shadow:0 14px 30px -12px rgba(24,119,242,.7)}
+.btn-fb:hover{filter:brightness(1.08)}
+.btn-fb-group{background:rgba(255,255,255,.08);border:1px solid rgba(227,200,120,.55);color:#fff;box-shadow:none}
+.btn-fb-group:hover{background:rgba(255,255,255,.14)}
+.btn-fb svg{flex:none}
+.community small{display:block;margin-top:18px;color:#9fc9b2}
+@media(max-width:640px){.community{padding:40px 22px}.btn-fb{width:100%;justify-content:center}}
+
 /* final cta */
 .cta{margin:76px 0 90px;border-radius:30px;overflow:hidden;position:relative;background:var(--pine);color:#fff}
 .cta img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
@@ -446,6 +463,27 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
     </div>
   </div>
 </section>
+
+
+<!-- Community -->
+<div class="container">
+  <div class="community reveal">
+    <span class="eyebrow">আমানত কমিউনিটি</span>
+    <h2>কমিউনিটিতে যোগ দাও</h2>
+    <p>একা সঞ্চয় করা কঠিন, সবাই মিলে সহজ। Facebook Page-এ প্রতিদিনের আপডেট আর টিপস পাবে, আর Group-এ নিজের অগ্রগতি শেয়ার করে অন্যদের থেকে অনুপ্রেরণা নিতে পারবে।</p>
+    <div class="community-btns">
+      <a class="btn-fb" href="https://www.facebook.com/profile.php?id=61598524311001" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+        Facebook Page follow করো
+      </a>
+      <a class="btn-fb btn-fb-group" href="https://www.facebook.com/groups/1579952365202555" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.2.2 3.6 1.6 4 4.4"/></svg>
+        Group-এ join করো
+      </a>
+    </div>
+    <small>আমানত - সঞ্চয় চ্যালেঞ্জ · প্রতিদিনের আপডেট, টিপস আর সবার অগ্রগতি এক জায়গায়</small>
+  </div>
+</div>
 
 <!-- Final CTA -->
 <div class="container">
