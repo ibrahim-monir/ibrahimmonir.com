@@ -304,7 +304,7 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
       <div class="sub">কাল ৳২, পরশু ৳৩… বছরে ৳৬৬,৭৯৫</div>
       <p class="lead">৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ: দিন ১ = ৳১, দিন ২ = ৳২ … দিন ৩৬৫ = ৳৩৬৫। যেকোনো পরিমাণ জমা দিলে অ্যাপ নিজে খালি দিনগুলোতে ভাগ করে দেবে — টাকা কখনো হারাবে না, হিসাবও কখনো এলোমেলো হবে না।</p>
       <div class="hero-cta">
-        <a class="btn-download" href="/amanat/amanat.apk" download>
+        <a class="btn-download" href="https://ibrahimmonir.com/api/amanat/download" class="dl-link">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           অ্যান্ড্রয়েড অ্যাপ ডাউনলোড করো
         </a>
@@ -312,7 +312,7 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
         <a class="btn-ghost" href="#how">কীভাবে কাজ করে দেখো</a>
       </div>
       <div class="hero-meta">
-        <span>ভার্সন ৩.৩</span><span>মাত্র ~৫০০ KB</span><span>Android 7+</span><span>অফলাইন — ইন্টারনেট লাগে না</span><span>iPhone: ওয়েব ভার্সন, install ছাড়াই চলবে</span>
+        <span>ভার্সন ৩.৩</span><span>মাত্র ~৫০০ KB</span><span>Android 7+</span><span>অফলাইন — ইন্টারনেট লাগে না</span><span>iPhone: ওয়েব ভার্সন, install ছাড়াই চলবে</span><span class="dl-count" hidden></span>
       </div>
     </div>
     <div class="hero-visual">
@@ -533,13 +533,13 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
       <h2>আজকের ৳১-টাই হোক<br>বছরের সেরা সিদ্ধান্ত</h2>
       <p>এক বছর পর আজকের দিনটার কথা মনে পড়বে — যেদিন মাত্র ১ টাকা দিয়ে শুরু করেছিলে। দেরি না করে এখনই ডাউনলোড করো।</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center">
-      <a class="btn-download" href="/amanat/amanat.apk" download>
+      <a class="btn-download" href="https://ibrahimmonir.com/api/amanat/download" class="dl-link">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
         amanat.apk ডাউনলোড করো
       </a>
       <a class="btn-ghost" href="/amanat/app/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg> iPhone-এ ব্যবহার করো</a>
       </div>
-      <div class="hero-meta" style="justify-content:center"><span>ভার্সন ৩.৩</span><span>~৫০০ KB</span><span>Android 7+</span><span>সম্পূর্ণ ফ্রি</span><span>iPhone ওয়েব ভার্সনও আছে</span></div>
+      <div class="hero-meta" style="justify-content:center"><span>ভার্সন ৩.৩</span><span>~৫০০ KB</span><span>Android 7+</span><span>সম্পূর্ণ ফ্রি</span><span>iPhone ওয়েব ভার্সনও আছে</span><span class="dl-count" hidden></span></div>
     </div>
   </div>
 </div>
@@ -606,7 +606,7 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
 <div class="mobile-bar">
   <img src="/amanat/amanat-logo.png" alt="">
   <div class="t">আমানত — সঞ্চয় চ্যালেঞ্জ<span>আজ ৳১, বছরে ৳৬৬,৭৯৫ · ~৫০০ KB</span></div>
-  <a href="/amanat/amanat.apk" download>ডাউনলোড</a>
+  <a href="https://ibrahimmonir.com/api/amanat/download" class="dl-link">ডাউনলোড</a>
 </div>
 
 <script>
@@ -633,6 +633,22 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
       window.open('https://wa.me/8801928835756?text='+encodeURIComponent(text),'_blank','noopener');
     });
   }
+
+  // APK download counter (public, dynamic)
+  var dlTotal=null;
+  function bnNum(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
+  function renderDlCount(){
+    document.querySelectorAll('.dl-count').forEach(function(el){
+      if(dlTotal!==null&&dlTotal>0){el.textContent=bnNum(dlTotal)+' বার ডাউনলোড হয়েছে';el.hidden=false;}
+      else{el.hidden=true;}
+    });
+  }
+  fetch('https://ibrahimmonir.com/api/amanat/downloads').then(function(r){return r.json();}).then(function(d){
+    if(d&&typeof d.total==='number'){dlTotal=d.total;renderDlCount();}
+  }).catch(function(){});
+  document.querySelectorAll('a[href="https://ibrahimmonir.com/api/amanat/download"]').forEach(function(a){
+    a.addEventListener('click',function(){if(dlTotal!==null){dlTotal+=1;renderDlCount();}});
+  });
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
