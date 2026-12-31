@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AmanatDownloadController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\PresenceController;
 use App\Http\Controllers\Api\VisitorChatController;
@@ -43,6 +44,10 @@ Route::get('/blog/{slug}',      [BlogController::class, 'show']);
 
 Route::post('/contact',         [ContactController::class, 'store']);
 Route::post('/orders',          [OrderController::class, 'store'])->middleware('throttle:6,1');
+
+// Amanat APK download counter (bot-filtered) + public stats
+Route::get('/amanat/download',  [AmanatDownloadController::class, 'download'])->middleware('throttle:60,1');
+Route::get('/amanat/downloads', [AmanatDownloadController::class, 'stats'])->middleware('throttle:120,1');
 
 // Personalized outreach proposal data (unguessable lead token)
 Route::get('/proposal/{token}', [ProposalController::class, 'show'])->middleware('throttle:30,1');
