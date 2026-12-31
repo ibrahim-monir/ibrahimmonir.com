@@ -61,7 +61,7 @@ export default function RecentWork({ works }: { works: WorkItem[] }) {
             );
 
             return (
-              <div key={`${w.id ?? w.title}-${i}`} className="card overflow-hidden group hover:-translate-y-1 flex flex-col">
+              <div key={`${w.id ?? w.title}-${i}`} className="card overflow-hidden group hover:-translate-y-1 flex flex-col h-full">
                 <button
                   type="button"
                   onClick={() => galleryImages.length && setGallery({ title: w.title, images: galleryImages, index: 0 })}
@@ -106,7 +106,7 @@ export default function RecentWork({ works }: { works: WorkItem[] }) {
                 </button>
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex items-start justify-between gap-3 mb-4">
-                    <h3 className="font-semibold text-lg leading-snug group-hover:text-[var(--primary)] transition-colors">{w.title}</h3>
+                    <h3 className="font-semibold text-lg leading-snug group-hover:text-[var(--primary)] transition-colors line-clamp-2">{w.title}</h3>
                     <a
                       href={href}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
