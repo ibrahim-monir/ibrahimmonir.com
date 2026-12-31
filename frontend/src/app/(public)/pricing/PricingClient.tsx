@@ -80,7 +80,7 @@ export default function PricingClient({ service, accent, onEmpty }: { service?: 
 
   if (service && !plans.length) return null;
 
-  const cols = plans.length >= 4 ? "md:grid-cols-2 xl:grid-cols-4" : plans.length === 2 ? "md:grid-cols-2 max-w-3xl mx-auto" : "md:grid-cols-3";
+  const cols = plans.length >= 3 ? "sm:grid-cols-2 lg:grid-cols-3" : plans.length === 2 ? "sm:grid-cols-2 max-w-3xl mx-auto" : "max-w-md mx-auto";
 
   return (
     <>
@@ -114,8 +114,8 @@ export default function PricingClient({ service, accent, onEmpty }: { service?: 
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className={`card p-8 flex flex-col relative transition-all ${
-              plan.is_popular ? `${plans.length >= 4 ? "" : "md:scale-105"} z-10` : "hover:border-[var(--primary)]/50"
+            className={`card p-8 flex flex-col h-full relative transition-all ${
+              plan.is_popular ? `${plans.length >= 3 ? "" : "md:scale-105"} z-10` : "hover:border-[var(--primary)]/50"
             }`}
             style={plan.is_popular ? { borderColor: accent ?? "var(--primary)", boxShadow: `0 24px 60px -18px ${accent ? accent + "66" : "rgba(237,28,36,0.4)"}` } : undefined}
           >
@@ -137,7 +137,7 @@ export default function PricingClient({ service, accent, onEmpty }: { service?: 
                   const isCustom = formatted === "Custom Quote";
                   return (
                     <>
-                      <span className={isCustom ? "text-2xl font-bold" : `${plans.length >= 4 ? "text-3xl" : "text-4xl"} font-bold gradient-text`}>
+                      <span className={isCustom ? "text-2xl font-bold" : `text-4xl font-bold gradient-text`}>
                         {formatted}
                       </span>
                       {!isCustom && (
@@ -183,7 +183,7 @@ export default function PricingClient({ service, accent, onEmpty }: { service?: 
                       billing_cycle: plan.billing_cycle,
                     })
                   }
-                  className={plan.is_popular ? "btn-primary justify-center" : "btn-outline justify-center"}
+                  className={`${plan.is_popular ? "btn-primary" : "btn-outline"} justify-center mt-auto`}
                 >
                   {priced ? "Order Now" : "Get a Quote"} <ArrowRight size={16} />
                 </Link>
