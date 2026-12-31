@@ -11,11 +11,11 @@ const categories = ["All", "Android App", "WordPress", "WooCommerce"];
 
 const products: { title: string; category: string; price: string; desc: string; tags: string[]; href?: string; image: string }[] = [
   { title: "Amanat — Savings Challenge App (আমানত)", category: "Android App", price: "Free", desc: "365-day savings challenge: save ৳1 on day 1, ৳2 on day 2... ৳66,795 in a year. Fully offline Bangla UI, smart reminders, streaks, family profiles and optional Google Drive sync.", tags: ["Android", "Offline-first", "Bangla UI"], href: "/amanat", image: "/amanat/feature-graphic.png" },
-  { title: "Smart Blogger Toolkit",      category: "WordPress",   price: "Free", desc: "Modular toolkit for bloggers: reading time, SEO basics, auto table of contents, related posts, Rank Math integration and a redirect manager.", tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-blogger-toolkit", image: "/products-img/smart-blogger-toolkit-banner.jpg" },
-  { title: "Smart WP Migration",         category: "WordPress",   price: "Free", desc: "Back up, export and import a full WordPress site (database + files) as a single .wpress package.",                                            tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-wp-migration", image: "/products-img/smart-wp-migration-banner.jpg" },
-  { title: "Ultra Addons for Side Cart", category: "WooCommerce", price: "Free", desc: "10+ add-ons for the WooCommerce side cart: extra cart features and upsells.",                                                                 tags: ["WooCommerce", "PHP", "JS"], href: "https://github.com/ibrahim-monir/Ultra-Addons-for-Side-Cart-Woocommerce", image: "/products-img/ultra-addons-side-cart-banner.jpg" },
-  { title: "BOGO Offer with Badge",      category: "WooCommerce", price: "Free", desc: "Buy-one-get-one offers with product badges that highlight the deal on shop and product pages.",                                         tags: ["WooCommerce", "PHP"], href: "https://github.com/ibrahim-monir/bogo-offer-with-badge", image: "/products-img/bogo-offer-badge-banner.jpg" },
-  { title: "Smart FSFSP",                category: "WooCommerce", price: "Ask",  desc: "Free-shipping rules for WooCommerce with an admin settings screen: set thresholds and conditions without code.",                        tags: ["WooCommerce", "PHP"], image: "/products-img/smart-fsfsp-banner.jpg" },
+  { title: "Smart Blogger Toolkit",      category: "WordPress",   price: "Free", desc: "Modular toolkit for bloggers: reading time, SEO basics, auto table of contents, related posts, Rank Math integration and a redirect manager.", tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-blogger-toolkit", image: "/products-img/smart-blogger-toolkit-banner.svg" },
+  { title: "Smart WP Migration",         category: "WordPress",   price: "Free", desc: "Back up, export and import a full WordPress site (database + files) as a single .wpress package.",                                            tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-wp-migration", image: "/products-img/smart-wp-migration-banner.svg" },
+  { title: "Ultra Addons for Side Cart", category: "WooCommerce", price: "Free", desc: "10+ add-ons for the WooCommerce side cart: extra cart features and upsells.",                                                                 tags: ["WooCommerce", "PHP", "JS"], href: "https://github.com/ibrahim-monir/Ultra-Addons-for-Side-Cart-Woocommerce", image: "/products-img/ultra-addons-side-cart-banner.svg" },
+  { title: "BOGO Offer with Badge",      category: "WooCommerce", price: "Free", desc: "Buy-one-get-one offers with product badges that highlight the deal on shop and product pages.",                                         tags: ["WooCommerce", "PHP"], href: "https://github.com/ibrahim-monir/bogo-offer-with-badge", image: "/products-img/bogo-offer-badge-banner.svg" },
+  { title: "Smart FSFSP",                category: "WooCommerce", price: "Ask",  desc: "Free-shipping rules for WooCommerce with an admin settings screen: set thresholds and conditions without code.",                        tags: ["WooCommerce", "PHP"], image: "/products-img/smart-fsfsp-banner.svg" },
 ];
 
 export default function ProductsClient() {
@@ -61,8 +61,6 @@ export default function ProductsClient() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.image} alt={p.title} loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute bottom-3 left-3 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm"
-                style={{ background: "rgba(255,255,255,0.95)", color: "#111" }}>{p.category}</span>
             </div>
             <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between gap-2 mb-2">
