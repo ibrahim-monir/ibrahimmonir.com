@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গোপনীয়তা নীতি — আমানত | Privacy Policy</title>
+<meta name="description" content="আমানত অ্যাপের গোপনীয়তা নীতি: Sync বন্ধ থাকলে সব ডেটা ফোনেই থাকে; ঐচ্ছিক Drive Sync-এ ডেটা তোমার নিজের Google Drive-এ যায়। কোনো ডেটা সংগ্রহ করা হয় না।">
+<link rel="icon" href="/amanat/amanat-logo.png">
+<style>
+:root{--mint:#F5FAF7;--pine:#0D2C24;--forest:#17614B;--gold:#C9A84C;--muted:#64776E;--soft:#E6F5EE}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--mint);color:var(--pine);line-height:1.8}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px 60px}
+header{padding:26px 0;display:flex;align-items:center;gap:14px}
+header img{width:56px;height:56px;border-radius:50%}
+header b{font-size:26px}
+header span{color:var(--muted);display:block;font-size:14px;line-height:1.3}
+.card{background:#fff;border-radius:24px;padding:34px;box-shadow:0 2px 14px rgba(13,44,36,.06)}
+h1{font-size:32px;margin-bottom:6px}
+.date{color:var(--muted);margin-bottom:22px}
+h2{font-size:22px;color:var(--forest);margin:26px 0 6px}
+p,li{color:#33473E}
+ul{padding-left:24px}
+.en{border-top:2px solid var(--soft);margin-top:36px;padding-top:8px}
+footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:15px}
+footer b{color:var(--pine)}
+a{color:var(--forest)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="/amanat/amanat-logo.png" alt="আমানত লোগো">
+  <div><b>আমানত</b><span>সঞ্চয় চ্যালেঞ্জ ২০২৭</span></div>
+</header>
+<div class="card">
+<h1>গোপনীয়তা নীতি</h1>
+<p class="date">সর্বশেষ হালনাগাদ: ৩১ ডিসেম্বর ২০২৬ • অ্যাপ: আমানত (com.ibrahimmonir.amanat)</p>
+
+<p><b>সংক্ষেপে: আমানত অ্যাপ কোনো ডেটা সংগ্রহ করে না।</b> Sync বন্ধ থাকলে তোমার সব সঞ্চয়ের হিসাব শুধু তোমার ফোনেই থাকে। ঐচ্ছিক Google Drive Sync চালু করলে হিসাব তোমার নিজের Google Drive folder-এ যায় — ডেভেলপার সেখানে access পায় না।</p>
+
+<h2>কী ডেটা থাকে, কোথায় থাকে</h2>
+<ul>
+<li>জমার পরিমাণ, তারিখ, কোন দিন পূরণ হয়েছে, লক্ষ্যের নাম, প্রোফাইলের নাম, সেটিংস — সবই ফোনের ভিতরের ডেটাবেসে (SQLite) সংরক্ষিত হয়।</li>
+<li>PIN সেট করলে সেটি হ্যাশ (SHA-256) করে রাখা হয়; আসল PIN কখনো সংরক্ষিত হয় না। ফিঙ্গারপ্রিন্ট Android সিস্টেম নিজে যাচাই করে, অ্যাপ ফিঙ্গারপ্রিন্ট ডেটা পায় না।</li>
+</ul>
+
+<h2>ইন্টারনেট ও তৃতীয় পক্ষ</h2>
+<ul>
+<li>অ্যাপে <b>ইন্টারনেট অনুমতিই নেই</b>। Sync বন্ধ থাকলে কোনো ডেটা ফোনের বাইরে যায় না।</li>
+<li><b>Google Drive Sync (ঐচ্ছিক, default বন্ধ):</b> চালু করলে তুমি নিজে Drive-এর একটা folder select করো; অ্যাপ সেই folder-এ sync ফাইল রাখে আর Google Drive অ্যাপ সেটি তোমার অন্য ফোনে পৌঁছে দেয়। ফাইল তোমার নিজের Google account-এ থাকে, ডেভেলপারের কোনো access নেই। যেকোনো সময় sync বন্ধ করা যায়; বন্ধ করলে ডেটা ফোনেই থাকে।</li>
+<li>কোনো অ্যাকাউন্ট, লগইন, বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকার নেই।</li>
+<li>ডেভেলপার তোমার জমার হিসাব দেখতে পায় না, পাওয়ার কোনো উপায়ও নেই।</li>
+</ul>
+
+<h2>নোটিফিকেশন</h2>
+<p>জমার রিমাইন্ডার, সাপ্তাহিক হিসাব ও ব্যাকআপ রিমাইন্ডার ফোনের ভিতরেই তৈরি হয়। কোনো সার্ভার থেকে পাঠানো হয় না।</p>
+
+<h2>ব্যাকআপ ও শেয়ার</h2>
+<p>ব্যাকআপ (JSON) বা রিপোর্ট কার্ড শুধু তখনই ফোনের বাইরে যায়, যখন তুমি নিজে কপি/শেয়ার করো। কোথায় পাঠাবে সেটা সম্পূর্ণ তোমার সিদ্ধান্ত।</p>
+
+<h2>অনুমতি (Permissions)</h2>
+<ul>
+<li><b>নোটিফিকেশন</b> — জমার রিমাইন্ডার দেখানোর জন্য।</li>
+<li><b>ফোন চালু হলে শুরু</b> — রিস্টার্টের পর রিমাইন্ডার আবার চালু রাখার জন্য।</li>
+<li><b>বায়োমেট্রিক</b> — ঐচ্ছিক ফিঙ্গারপ্রিন্ট লকের জন্য।</li>
+<li><b>ভাইব্রেশন</b> — জমা সফল হলে হালকা haptic ফিডব্যাকের জন্য।</li>
+</ul>
+
+<h2>ডেটা মুছে ফেলা</h2>
+<p>অ্যাপের ইতিহাস ট্যাব থেকে “সব ডেটা মুছে নতুন করে শুরু” করলে বা অ্যাপ আনইনস্টল করলে সব ডেটা ফোন থেকে মুছে যায়। আমাদের কাছে কোনো কপি থাকে না।</p>
+
+<h2>শিশুদের গোপনীয়তা</h2>
+<p>অ্যাপটি কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, তাই শিশুদের তথ্যও সংগ্রহ হয় না। Drive Sync-এর ফাইলও ব্যবহারকারীর নিজের Google account-এই থাকে।</p>
+
+<h2>যোগাযোগ</h2>
+<p>প্রশ্ন থাকলে: <a href="https://ibrahimmonir.com">ibrahimmonir.com</a> — Ibrahim Khalil (Monir), Web Developer, Tech Entrepreneur।</p>
+
+<div class="en">
+<h1 style="font-size:26px">Privacy Policy (English)</h1>
+<p class="date">Last updated: 31 December 2026 • App: Amanat (com.ibrahimmonir.amanat)</p>
+<p><b>In short: Amanat collects no data.</b> All savings records (amounts, dates, filled days, goal and profile names, settings) are stored only in a local database on your phone. The app has <b>no internet permission</b>, no account, no ads, no analytics and no trackers, With the optional Google Drive Sync off (the default), nothing leaves your device. If you turn it on, you pick a folder in your own Google Drive; the app stores sync files there and the Google Drive app carries them to your other phones. The developer has no access to that folder or your records, and you can turn sync off at any time. Notifications are generated on-device. Backups and report cards leave the phone only when you copy or share them yourself. An optional PIN is stored only as a SHA-256 hash; fingerprint verification is handled by Android and the app never receives biometric data. Permissions used: notifications, boot-completed (to re-arm reminders), biometric (optional lock), and vibration (haptic feedback). Deleting data in the app or uninstalling removes everything; the developer holds no copy. Contact: <a href="https://ibrahimmonir.com">ibrahimmonir.com</a>.</p>
+</div>
+</div>
+<footer>
+  <b>Ibrahim Khalil (Monir)</b><br>
+  Web Developer, Tech Entrepreneur<br>
+  <a href="https://ibrahimmonir.com">ibrahimmonir.com</a> • <a href="/amanat">আমানত অ্যাপ</a>
+</footer>
+</div>
+</body>
+</html>
