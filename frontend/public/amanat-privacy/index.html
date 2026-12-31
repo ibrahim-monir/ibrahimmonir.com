@@ -5,88 +5,408 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>গোপনীয়তা নীতি — আমানত | Privacy Policy</title>
 <meta name="description" content="আমানত অ্যাপের গোপনীয়তা নীতি: Sync বন্ধ থাকলে সব ডেটা ফোনেই থাকে; ঐচ্ছিক Drive Sync-এ ডেটা তোমার নিজের Google Drive-এ যায়। কোনো ডেটা সংগ্রহ করা হয় না।">
+<meta property="og:title" content="গোপনীয়তা নীতি — আমানত | Privacy Policy">
+<meta property="og:description" content="আমানত অ্যাপ কোনো ডেটা সংগ্রহ করে না। সব হিসাব তোমার ফোনেই থাকে।">
+<meta property="og:image" content="https://ibrahimmonir.com/amanat/amanat-logo.png">
+<meta property="og:url" content="https://ibrahimmonir.com/amanat-privacy">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/amanat/amanat-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--mint:#F5FAF7;--pine:#0D2C24;--forest:#17614B;--gold:#C9A84C;--muted:#64776E;--soft:#E6F5EE}
+:root{
+  --ink:#0b0f17;--ink2:#121722;--red:#ed1c24;--text:#0f1420;--muted:#5b6472;--border:#e6e9ee;
+  --pine:#0D2C24;--forest:#17614B;--forest2:#1e7a5c;--gold:#C9A84C;--goldl:#E3C878;--mint:#F5FAF7;--soft:#E6F5EE;--bmuted:#5f7268;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:var(--mint);color:var(--pine);line-height:1.8}
-.wrap{max-width:820px;margin:0 auto;padding:0 20px 60px}
-header{padding:26px 0;display:flex;align-items:center;gap:14px}
-header img{width:56px;height:56px;border-radius:50%}
-header b{font-size:26px}
-header span{color:var(--muted);display:block;font-size:14px;line-height:1.3}
-.card{background:#fff;border-radius:24px;padding:34px;box-shadow:0 2px 14px rgba(13,44,36,.06)}
-h1{font-size:32px;margin-bottom:6px}
-.date{color:var(--muted);margin-bottom:22px}
-h2{font-size:22px;color:var(--forest);margin:26px 0 6px}
-p,li{color:#33473E}
-ul{padding-left:24px}
-.en{border-top:2px solid var(--soft);margin-top:36px;padding-top:8px}
-footer{text-align:center;padding:36px 0 0;color:var(--muted);font-size:15px}
-footer b{color:var(--pine)}
-a{color:var(--forest)}
+html{scroll-behavior:smooth}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;color:var(--pine);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.en{font-family:Inter,system-ui,sans-serif}
+
+/* ===== Primary site topbar + header (ibrahimmonir.com) ===== */
+.topbar{background:var(--ink);height:36px;display:flex;align-items:center;font-size:.78rem}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;width:100%}
+.topbar a{color:rgba(255,255,255,.72);display:inline-flex;align-items:center;gap:6px}
+.topbar a:hover{color:#fff}
+.topbar .mail{color:#ff6b70;border:1px solid rgba(237,28,36,.35);background:rgba(237,28,36,.12);padding:1px 10px;border-radius:6px;font-family:Inter,sans-serif;font-size:.74rem}
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 6px 20px -12px rgba(16,24,40,.14)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{font-family:Inter,sans-serif;font-weight:700;font-size:1.5rem;letter-spacing:-.01em;color:#0f1420;line-height:1;white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:2px}
+.main-nav a{font-family:Inter,sans-serif;font-size:.92rem;font-weight:500;color:#333a47;padding:8px 11px;border-radius:8px}
+.main-nav a:hover{color:var(--red);background:#f6f7f9}
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn-login{font-family:Inter,sans-serif;background:var(--red);color:#fff;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:9px;white-space:nowrap}
+.btn-login:hover{background:#cf1219}
+.hamburger{display:none;background:none;border:1px solid var(--border);border-radius:9px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;color:var(--text)}
+.mobile-menu{display:none;border-top:1px solid var(--border);background:#fff;padding:10px 20px 16px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;font-family:Inter,sans-serif;font-weight:500;color:#333a47;padding:11px 4px;border-bottom:1px solid #f0f2f5}
+.mobile-menu a:last-child{border-bottom:none;color:var(--red);font-weight:600}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,rgba(201,168,76,.22),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(30,122,92,.55),transparent 60%),linear-gradient(150deg,#0a241d 0%,var(--pine) 45%,#123c2f 100%);color:#fff}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero .container{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding:72px 20px 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.07);border:1px solid rgba(227,200,120,.35);color:var(--goldl);font-size:.86rem;font-weight:600;padding:6px 14px 6px 8px;border-radius:999px}
+.eyebrow img{width:24px;height:24px;border-radius:50%}
+.hero h1{font-size:clamp(2.5rem,5.4vw,4rem);line-height:1.18;font-weight:700;margin:22px 0 6px}
+.hero h1 .gold{color:var(--goldl)}
+.hero .sub{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:600;color:#bfe6d2}
+.hero p.lead{color:#cfe9da;font-size:1.06rem;max-width:540px;margin:16px 0 30px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn-download{display:inline-flex;align-items:center;gap:11px;background:linear-gradient(180deg,#d9bc66,var(--gold));color:#231a04;font-weight:700;font-size:1.12rem;padding:15px 30px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(201,168,76,.65)}
+.btn-download:hover{filter:brightness(1.06)}
+.btn-download svg{flex:none}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:#eafff3;border:1px solid rgba(255,255,255,.35);font-weight:600;padding:14px 22px;border-radius:14px}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.hero-meta{margin-top:20px;color:#9fc9b2;font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 18px}
+.hero-meta span{display:inline-flex;gap:6px;align-items:center}
+.hero-visual{position:relative;justify-self:center}
+.phone{width:min(300px,74vw);border-radius:38px;padding:10px;background:#101613;box-shadow:0 40px 70px -25px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);transform:rotate(2.2deg)}
+.phone img{border-radius:30px}
+.chip{position:absolute;background:#fff;color:var(--pine);border-radius:14px;padding:9px 15px;box-shadow:0 16px 34px -12px rgba(0,0,0,.45);font-weight:700;line-height:1.25;z-index:2}
+.chip small{display:block;color:var(--bmuted);font-weight:500;font-size:.74rem}
+.chip-a{top:34px;left:-64px;transform:rotate(-3deg)}
+.chip-b{bottom:88px;right:-58px;transform:rotate(2.5deg)}
+.chip-c{bottom:-16px;left:-30px;transform:rotate(-1.5deg);background:var(--gold);color:#231a04}
+.chip-c small{color:#5c4a12}
+
+/* ===== Sections ===== */
+section{padding:76px 0 10px}
+.sec-head{max-width:720px;margin-bottom:38px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.kicker{color:var(--forest);font-weight:700;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,3.4vw,2.35rem);line-height:1.3;font-weight:700;margin:6px 0 10px}
+.sec-head p{color:var(--bmuted);font-size:1.03rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* privacy */
+.privacy{background:linear-gradient(140deg,var(--pine),#15402f);border-radius:28px;color:#eafff3;padding:46px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.privacy .shield{width:92px;height:92px;border-radius:26px;background:rgba(227,200,120,.14);border:1px solid rgba(227,200,120,.4);display:flex;align-items:center;justify-content:center;color:var(--goldl)}
+.privacy h2{color:#fff;margin-top:0}
+.privacy p{color:#cfe9da;max-width:760px}
+.privacy a{color:var(--goldl);font-weight:700;border-bottom:1px solid rgba(227,200,120,.5)}
+
+/* ===== Primary site footer ===== */
+.site-footer{background:var(--ink);color:rgba(255,255,255,.72);position:relative;font-family:Inter,sans-serif}
+.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:40px;padding:64px 20px 48px}
+.footer-brand{font-weight:700;font-size:1.6rem;color:#f5f5f5;letter-spacing:-.01em}
+.footer-grid p{font-size:.92rem;line-height:1.65;margin:14px 0;color:rgba(255,255,255,.6);max-width:320px}
+.footer-grid h4{color:#fff;font-size:.95rem;margin-bottom:16px;font-weight:600}
+.footer-grid ul{list-style:none}
+.footer-grid li{margin-bottom:10px}
+.footer-grid ul a{color:rgba(255,255,255,.62);font-size:.92rem}
+.footer-grid ul a:hover{color:#fff}
+.footer-contact{font-size:.92rem;color:rgba(255,255,255,.62);line-height:1.9}
+.footer-contact a{color:rgba(255,255,255,.85)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.09)}
+.footer-bottom .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;padding-bottom:20px;font-size:.86rem;color:rgba(255,255,255,.5)}
+.footer-bottom nav{display:flex;gap:20px;flex-wrap:wrap}
+.footer-bottom a{color:rgba(255,255,255,.62)}
+.footer-bottom a:hover{color:#fff}
+
+/* sticky mobile download */
+.mobile-bar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:rgba(13,44,36,.96);backdrop-filter:blur(8px);border:1px solid rgba(227,200,120,.4);border-radius:18px;padding:12px 14px;align-items:center;gap:12px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.mobile-bar img{width:44px;height:44px;border-radius:12px}
+.mobile-bar .t{color:#fff;font-weight:700;line-height:1.3;font-size:.98rem;flex:1}
+.mobile-bar .t span{display:block;color:#9fc9b2;font-weight:400;font-size:.8rem}
+.mobile-bar a{background:var(--gold);color:#231a04;font-weight:700;padding:11px 20px;border-radius:12px;white-space:nowrap}
+
+@media(max-width:1020px){
+  .main-nav{display:none}
+  .hamburger{display:flex}
+  .hero .container{grid-template-columns:1fr;gap:56px;padding:54px 20px 76px;text-align:left}
+  .hero-visual{justify-self:center}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .topbar .back span{display:none}
+  .brand{font-size:1.28rem}
+  .btn-login{padding:8px 13px;font-size:.84rem}
+  .chip-a{left:-8px;top:14px}
+  .chip-b{right:-6px;bottom:110px}
+  .chip-c{left:2px}
+  .plan-cards,.install-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .privacy{grid-template-columns:1fr;padding:34px 26px}
+  .cta .inner{padding:46px 24px}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .mobile-bar{display:flex}
+  body{padding-bottom:86px}
+  section{padding-top:58px}
+}
+
+/* ===== Privacy page (same design system as landing) ===== */
+.hero .container.solo{grid-template-columns:1fr;text-align:center;padding:64px 20px 76px}
+.hero .solo .eyebrow{margin:0 auto}
+.hero .solo img.logo{width:104px;height:104px;border-radius:50%;border:3px solid var(--gold);margin:24px auto 4px}
+.hero .solo p.lead{margin-left:auto;margin-right:auto}
+.hero-meta.center{justify-content:center}
+.doc{max-width:880px;margin:0 auto;padding:64px 20px 10px}
+.summary{margin-bottom:44px}
+.doc-sec{background:#fff;border:1px solid #e2eee6;border-radius:20px;padding:30px 32px;margin-bottom:18px}
+.doc-sec h2{font-size:1.35rem;margin:0 0 12px;color:var(--pine);display:flex;align-items:center;gap:12px}
+.doc-sec h2 .n{flex:none;width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--forest);font-size:1.05rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.doc-sec p,.doc-sec li{color:#33473c;font-size:1rem}
+.doc-sec ul{padding-left:22px}
+.doc-sec li{margin-bottom:8px}
+.doc-sec a{color:var(--forest);font-weight:600;border-bottom:1px solid #cfe6d8}
+.perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.perm{background:var(--mint);border:1px solid #dcebe1;border-radius:16px;padding:18px 20px}
+.perm b{color:var(--forest);display:block;margin-bottom:3px}
+.perm span{color:var(--bmuted);font-size:.94rem}
+.en-block{margin-top:52px}
+.en-block .doc-sec p{font-family:Inter,system-ui,sans-serif;font-size:.97rem;line-height:1.75}
+.contact-card{background:linear-gradient(150deg,var(--pine),#15402f);border-radius:24px;color:#eafff3;padding:38px;text-align:center;margin:44px 0 10px}
+.contact-card h2{color:#fff;margin-top:0}
+.contact-card p{color:#cfe9da;max-width:620px;margin:0 auto 24px}
+.contact-card .hero-cta{justify-content:center}
+@media(max-width:640px){
+  .doc{padding:44px 16px 6px}
+  .doc-sec{padding:24px 20px}
+  .perm-grid{grid-template-columns:1fr}
+  .privacy{padding:30px 24px}
+  .contact-card{padding:32px 22px}
+  .hero .container.solo{padding:48px 20px 60px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <img src="/amanat/amanat-logo.png" alt="আমানত লোগো">
-  <div><b>আমানত</b><span>সঞ্চয় চ্যালেঞ্জ ২০২৭</span></div>
+
+<!-- Primary website topbar -->
+<div class="topbar">
+  <div class="container">
+    <a class="back" href="https://ibrahimmonir.com"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Back to</span>&nbsp;ibrahimmonir.com</a>
+    <a class="mail" href="mailto:hello@ibrahimmonir.com">hello@ibrahimmonir.com</a>
+  </div>
+</div>
+
+<!-- Primary website header -->
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="https://ibrahimmonir.com" aria-label="Ibrahim Monir — Home">Ibrahim Monir</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="https://ibrahimmonir.com/">Home</a>
+      <a href="https://ibrahimmonir.com/services">Services</a>
+      <a href="https://ibrahimmonir.com/works">Works</a>
+      <a href="https://ibrahimmonir.com/products">Products</a>
+      <a href="https://ibrahimmonir.com/pricing">Pricing</a>
+      <a href="https://ibrahimmonir.com/blog">Blog</a>
+      <a href="https://ibrahimmonir.com/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn-login" href="https://ibrahimmonir.com/login">Client Login</a>
+      <button class="hamburger" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="https://ibrahimmonir.com/">Home</a>
+    <a href="https://ibrahimmonir.com/services">Services</a>
+    <a href="https://ibrahimmonir.com/works">Works</a>
+    <a href="https://ibrahimmonir.com/products">Products</a>
+    <a href="https://ibrahimmonir.com/pricing">Pricing</a>
+    <a href="https://ibrahimmonir.com/blog">Blog</a>
+    <a href="https://ibrahimmonir.com/contact">Contact</a>
+    <a href="https://ibrahimmonir.com/login">Client Login</a>
+  </nav>
 </header>
-<div class="card">
-<h1>গোপনীয়তা নীতি</h1>
-<p class="date">সর্বশেষ হালনাগাদ: ৩১ ডিসেম্বর ২০২৬ • অ্যাপ: আমানত (com.ibrahimmonir.amanat)</p>
 
-<p><b>সংক্ষেপে: আমানত অ্যাপ কোনো ডেটা সংগ্রহ করে না।</b> Sync বন্ধ থাকলে তোমার সব সঞ্চয়ের হিসাব শুধু তোমার ফোনেই থাকে। ঐচ্ছিক Google Drive Sync চালু করলে হিসাব তোমার নিজের Google Drive folder-এ যায় — ডেভেলপার সেখানে access পায় না।</p>
-
-<h2>কী ডেটা থাকে, কোথায় থাকে</h2>
-<ul>
-<li>জমার পরিমাণ, তারিখ, কোন দিন পূরণ হয়েছে, লক্ষ্যের নাম, প্রোফাইলের নাম, সেটিংস — সবই ফোনের ভিতরের ডেটাবেসে (SQLite) সংরক্ষিত হয়।</li>
-<li>PIN সেট করলে সেটি হ্যাশ (SHA-256) করে রাখা হয়; আসল PIN কখনো সংরক্ষিত হয় না। ফিঙ্গারপ্রিন্ট Android সিস্টেম নিজে যাচাই করে, অ্যাপ ফিঙ্গারপ্রিন্ট ডেটা পায় না।</li>
-</ul>
-
-<h2>ইন্টারনেট ও তৃতীয় পক্ষ</h2>
-<ul>
-<li>অ্যাপে <b>ইন্টারনেট অনুমতিই নেই</b>। Sync বন্ধ থাকলে কোনো ডেটা ফোনের বাইরে যায় না।</li>
-<li><b>Google Drive Sync (ঐচ্ছিক, default বন্ধ):</b> চালু করলে তুমি নিজে Drive-এর একটা folder select করো; অ্যাপ সেই folder-এ sync ফাইল রাখে আর Google Drive অ্যাপ সেটি তোমার অন্য ফোনে পৌঁছে দেয়। ফাইল তোমার নিজের Google account-এ থাকে, ডেভেলপারের কোনো access নেই। যেকোনো সময় sync বন্ধ করা যায়; বন্ধ করলে ডেটা ফোনেই থাকে।</li>
-<li>কোনো অ্যাকাউন্ট, লগইন, বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকার নেই।</li>
-<li>ডেভেলপার তোমার জমার হিসাব দেখতে পায় না, পাওয়ার কোনো উপায়ও নেই।</li>
-</ul>
-
-<h2>নোটিফিকেশন</h2>
-<p>জমার রিমাইন্ডার, সাপ্তাহিক হিসাব ও ব্যাকআপ রিমাইন্ডার ফোনের ভিতরেই তৈরি হয়। কোনো সার্ভার থেকে পাঠানো হয় না।</p>
-
-<h2>ব্যাকআপ ও শেয়ার</h2>
-<p>ব্যাকআপ (JSON) বা রিপোর্ট কার্ড শুধু তখনই ফোনের বাইরে যায়, যখন তুমি নিজে কপি/শেয়ার করো। কোথায় পাঠাবে সেটা সম্পূর্ণ তোমার সিদ্ধান্ত।</p>
-
-<h2>অনুমতি (Permissions)</h2>
-<ul>
-<li><b>নোটিফিকেশন</b> — জমার রিমাইন্ডার দেখানোর জন্য।</li>
-<li><b>ফোন চালু হলে শুরু</b> — রিস্টার্টের পর রিমাইন্ডার আবার চালু রাখার জন্য।</li>
-<li><b>বায়োমেট্রিক</b> — ঐচ্ছিক ফিঙ্গারপ্রিন্ট লকের জন্য।</li>
-<li><b>ভাইব্রেশন</b> — জমা সফল হলে হালকা haptic ফিডব্যাকের জন্য।</li>
-</ul>
-
-<h2>ডেটা মুছে ফেলা</h2>
-<p>অ্যাপের ইতিহাস ট্যাব থেকে “সব ডেটা মুছে নতুন করে শুরু” করলে বা অ্যাপ আনইনস্টল করলে সব ডেটা ফোন থেকে মুছে যায়। আমাদের কাছে কোনো কপি থাকে না।</p>
-
-<h2>শিশুদের গোপনীয়তা</h2>
-<p>অ্যাপটি কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, তাই শিশুদের তথ্যও সংগ্রহ হয় না। Drive Sync-এর ফাইলও ব্যবহারকারীর নিজের Google account-এই থাকে।</p>
-
-<h2>যোগাযোগ</h2>
-<p>প্রশ্ন থাকলে: <a href="https://ibrahimmonir.com">ibrahimmonir.com</a> — Ibrahim Khalil (Monir), Web Developer, Tech Entrepreneur।</p>
-
-<div class="en">
-<h1 style="font-size:26px">Privacy Policy (English)</h1>
-<p class="date">Last updated: 31 December 2026 • App: Amanat (com.ibrahimmonir.amanat)</p>
-<p><b>In short: Amanat collects no data.</b> All savings records (amounts, dates, filled days, goal and profile names, settings) are stored only in a local database on your phone. The app has <b>no internet permission</b>, no account, no ads, no analytics and no trackers, With the optional Google Drive Sync off (the default), nothing leaves your device. If you turn it on, you pick a folder in your own Google Drive; the app stores sync files there and the Google Drive app carries them to your other phones. The developer has no access to that folder or your records, and you can turn sync off at any time. Notifications are generated on-device. Backups and report cards leave the phone only when you copy or share them yourself. An optional PIN is stored only as a SHA-256 hash; fingerprint verification is handled by Android and the app never receives biometric data. Permissions used: notifications, boot-completed (to re-arm reminders), biometric (optional lock), and vibration (haptic feedback). Deleting data in the app or uninstalling removes everything; the developer holds no copy. Contact: <a href="https://ibrahimmonir.com">ibrahimmonir.com</a>.</p>
+<!-- Page hero (same band as landing) -->
+<div class="hero">
+  <div class="container solo">
+    <div>
+      <span class="eyebrow"><img src="/amanat/amanat-logo.png" alt="">আমানত — সঞ্চয় চ্যালেঞ্জ ২০২৭</span>
+      <img class="logo" src="/amanat/amanat-logo.png" alt="আমানত লোগো">
+      <h1>গোপনীয়তা নীতি</h1>
+      <div class="sub en">Privacy Policy</div>
+      <p class="lead">তোমার সঞ্চয়ের হিসাব তোমার ফোনেই থাকে — আমরা পাই না, দেখতেও পাই না।</p>
+      <div class="hero-meta center"><span>সর্বশেষ হালনাগাদ: ৩১ ডিসেম্বর ২০২৬</span><span class="en">App: Amanat (com.ibrahimmonir.amanat)</span></div>
+    </div>
+  </div>
 </div>
-</div>
-<footer>
-  <b>Ibrahim Khalil (Monir)</b><br>
-  Web Developer, Tech Entrepreneur<br>
-  <a href="https://ibrahimmonir.com">ibrahimmonir.com</a> • <a href="/amanat">আমানত অ্যাপ</a>
+
+<main class="doc">
+
+  <!-- Summary callout (same privacy band as landing) -->
+  <div class="privacy summary reveal">
+    <div class="shield"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 11.5 2.2 2.2L15.5 9.4"/></svg></div>
+    <div>
+      <h2>সংক্ষেপে: আমানত অ্যাপ কোনো ডেটা সংগ্রহ করে না</h2>
+      <p>Sync বন্ধ থাকলে তোমার সব সঞ্চয়ের হিসাব শুধু তোমার ফোনেই থাকে। ঐচ্ছিক Google Drive Sync চালু করলে হিসাব তোমার নিজের Google Drive folder-এ যায় — ডেভেলপার সেখানে access পায় না।</p>
+    </div>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">১</span>কী ডেটা থাকে, কোথায় থাকে</h2>
+    <ul>
+      <li>জমার পরিমাণ, তারিখ, কোন দিন পূরণ হয়েছে, লক্ষ্যের নাম, প্রোফাইলের নাম, সেটিংস — সবই ফোনের ভিতরের ডেটাবেসে (SQLite) সংরক্ষিত হয়।</li>
+      <li>PIN সেট করলে সেটি হ্যাশ (SHA-256) করে রাখা হয়; আসল PIN কখনো সংরক্ষিত হয় না। ফিঙ্গারপ্রিন্ট Android সিস্টেম নিজে যাচাই করে, অ্যাপ ফিঙ্গারপ্রিন্ট ডেটা পায় না।</li>
+    </ul>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">২</span>ইন্টারনেট ও তৃতীয় পক্ষ</h2>
+    <ul>
+      <li>অ্যাপে <b>ইন্টারনেট অনুমতিই নেই</b>। Sync বন্ধ থাকলে কোনো ডেটা ফোনের বাইরে যায় না।</li>
+      <li><b>Google Drive Sync (ঐচ্ছিক, default বন্ধ):</b> চালু করলে তুমি নিজে Drive-এর একটা folder select করো; অ্যাপ সেই folder-এ sync ফাইল রাখে আর Google Drive অ্যাপ সেটি তোমার অন্য ফোনে পৌঁছে দেয়। ফাইল তোমার নিজের Google account-এ থাকে, ডেভেলপারের কোনো access নেই। যেকোনো সময় sync বন্ধ করা যায়; বন্ধ করলে ডেটা ফোনেই থাকে।</li>
+      <li>কোনো অ্যাকাউন্ট, লগইন, বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকার নেই।</li>
+      <li>ডেভেলপার তোমার জমার হিসাব দেখতে পায় না, পাওয়ার কোনো উপায়ও নেই।</li>
+    </ul>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">৩</span>নোটিফিকেশন</h2>
+    <p>জমার রিমাইন্ডার, সাপ্তাহিক হিসাব ও ব্যাকআপ রিমাইন্ডার ফোনের ভিতরেই তৈরি হয়। কোনো সার্ভার থেকে পাঠানো হয় না।</p>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">৪</span>ব্যাকআপ ও শেয়ার</h2>
+    <p>ব্যাকআপ (JSON) বা রিপোর্ট কার্ড শুধু তখনই ফোনের বাইরে যায়, যখন তুমি নিজে কপি/শেয়ার করো। কোথায় পাঠাবে সেটা সম্পূর্ণ তোমার সিদ্ধান্ত।</p>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">৫</span>অনুমতি (Permissions)</h2>
+    <div class="perm-grid">
+      <div class="perm"><b>নোটিফিকেশন</b><span>জমার রিমাইন্ডার দেখানোর জন্য।</span></div>
+      <div class="perm"><b>ফোন চালু হলে শুরু</b><span>রিস্টার্টের পর রিমাইন্ডার আবার চালু রাখার জন্য।</span></div>
+      <div class="perm"><b>বায়োমেট্রিক</b><span>ঐচ্ছিক ফিঙ্গারপ্রিন্ট লকের জন্য।</span></div>
+      <div class="perm"><b>ভাইব্রেশন</b><span>জমা সফল হলে হালকা haptic ফিডব্যাকের জন্য।</span></div>
+    </div>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">৬</span>ডেটা মুছে ফেলা</h2>
+    <p>অ্যাপের ইতিহাস ট্যাব থেকে “সব ডেটা মুছে নতুন করে শুরু” করলে বা অ্যাপ আনইনস্টল করলে সব ডেটা ফোন থেকে মুছে যায়। আমাদের কাছে কোনো কপি থাকে না।</p>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">৭</span>শিশুদের গোপনীয়তা</h2>
+    <p>অ্যাপটি কোনো ব্যক্তিগত তথ্য সংগ্রহ করে না, তাই শিশুদের তথ্যও সংগ্রহ হয় না। Drive Sync-এর ফাইলও ব্যবহারকারীর নিজের Google account-এই থাকে।</p>
+  </div>
+
+  <div class="doc-sec reveal">
+    <h2><span class="n">৮</span>যোগাযোগ</h2>
+    <p>প্রশ্ন থাকলে: <a href="https://ibrahimmonir.com">ibrahimmonir.com</a> — Ibrahim Khalil (Monir), Web Developer, Tech Entrepreneur।</p>
+  </div>
+
+  <!-- English -->
+  <div class="en-block">
+    <div class="sec-head center reveal">
+      <div class="kicker en">English</div>
+      <h2 class="en">Privacy Policy</h2>
+      <p class="en">Last updated: 31 December 2026 • App: Amanat (com.ibrahimmonir.amanat)</p>
+    </div>
+    <div class="doc-sec reveal">
+      <p><b>In short: Amanat collects no data.</b> All savings records (amounts, dates, filled days, goal and profile names, settings) are stored only in a local database on your phone. The app has <b>no internet permission</b>, no account, no ads, no analytics and no trackers. With the optional Google Drive Sync off (the default), nothing leaves your device. If you turn it on, you pick a folder in your own Google Drive; the app stores sync files there and the Google Drive app carries them to your other phones. The developer has no access to that folder or your records, and you can turn sync off at any time. Notifications are generated on-device. Backups and report cards leave the phone only when you copy or share them yourself. An optional PIN is stored only as a SHA-256 hash; fingerprint verification is handled by Android and the app never receives biometric data. Permissions used: notifications, boot-completed (to re-arm reminders), biometric (optional lock), and vibration (haptic feedback). Deleting data in the app or uninstalling removes everything; the developer holds no copy. Contact: <a href="https://ibrahimmonir.com">ibrahimmonir.com</a>.</p>
+    </div>
+  </div>
+
+  <!-- Back to app / download -->
+  <div class="contact-card reveal">
+    <h2>আমানত অ্যাপ ডাউনলোড করো</h2>
+    <p>আজ মাত্র ৳১, কাল ৳২... — বছরে ৳৬৬,৭৯৫। অফলাইন, মাত্র ~৫০০ KB, Android 7+।</p>
+    <div class="hero-cta">
+      <a class="btn-download" href="/amanat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 21h16"/></svg>অ্যাপের পেজে যাও</a>
+      <a class="btn-ghost" href="https://ibrahimmonir.com">ibrahimmonir.com</a>
+    </div>
+  </div>
+
+</main>
+
+<!-- Primary website footer -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="footer-brand" href="https://ibrahimmonir.com">Ibrahim Monir</a>
+      <p>Full-stack developer crafting premium WordPress, Laravel &amp; Next.js solutions for businesses worldwide.</p>
+      <div class="footer-contact">
+        Dhaka, Bangladesh<br>
+        <a href="mailto:hello@ibrahimmonir.com">hello@ibrahimmonir.com</a>
+      </div>
+    </div>
+    <div>
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="https://ibrahimmonir.com/">Home</a></li>
+        <li><a href="https://ibrahimmonir.com/services">Services</a></li>
+        <li><a href="https://ibrahimmonir.com/works">Works</a></li>
+        <li><a href="https://ibrahimmonir.com/blog">Blog</a></li>
+        <li><a href="https://ibrahimmonir.com/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="https://ibrahimmonir.com/services/wordpress-development">WordPress Development</a></li>
+        <li><a href="https://ibrahimmonir.com/services/ecommerce-solutions">E-Commerce Solutions</a></li>
+        <li><a href="https://ibrahimmonir.com/services/laravel-development">Laravel Development</a></li>
+        <li><a href="https://ibrahimmonir.com/services/nextjs-react-apps">Next.js &amp; React Apps</a></li>
+        <li><a href="https://ibrahimmonir.com/services/saas-platforms">SaaS Platforms</a></li>
+        <li><a href="https://ibrahimmonir.com/services/api-development">API Development</a></li>
+        <li><a href="https://ibrahimmonir.com/services/plugins-themes">Plugins &amp; Themes</a></li>
+        <li><a href="https://ibrahimmonir.com/services/business-systems">Business Systems</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a href="https://ibrahimmonir.com/products">Themes</a></li>
+        <li><a href="https://ibrahimmonir.com/products">Plugins</a></li>
+        <li><a href="https://ibrahimmonir.com/products">Systems</a></li>
+        <li><a href="https://ibrahimmonir.com/pricing">Pricing</a></li>
+        <li><a href="https://ibrahimmonir.com/amanat">আমানত অ্যাপ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <span>© <span id="year">2027</span> Ibrahim Monir. All rights reserved.</span>
+      <nav>
+        <a href="https://ibrahimmonir.com/faq">FAQ</a>
+        <a href="https://ibrahimmonir.com/privacy">Privacy Policy</a>
+        <a href="https://ibrahimmonir.com/terms">Terms of Service</a>
+        <a href="https://ibrahimmonir.com/contact">Contact</a>
+      </nav>
+    </div>
+  </div>
 </footer>
+
+<!-- Sticky mobile download bar (same as landing) -->
+<div class="mobile-bar">
+  <img src="/amanat/amanat-logo.png" alt="">
+  <div class="t">আমানত — সঞ্চয় চ্যালেঞ্জ<span>আজ ৳১, বছরে ৳৬৬,৭৯৫ · ~৫০০ KB</span></div>
+  <a href="/amanat">ডাউনলোড</a>
 </div>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.getElementById('year').textContent=new Date().getFullYear();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
 </body>
 </html>
