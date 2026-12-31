@@ -49,6 +49,10 @@ Route::post('/orders',          [OrderController::class, 'store'])->middleware('
 Route::get('/amanat/download',  [AmanatDownloadController::class, 'download'])->middleware('throttle:60,1');
 Route::get('/amanat/downloads', [AmanatDownloadController::class, 'stats'])->middleware('throttle:120,1');
 
+// Amanat iPhone/web (PWA) app-open counter (bot-filtered) + public stats
+Route::post('/amanat/app-open',  [AmanatDownloadController::class, 'appOpen'])->middleware('throttle:60,1');
+Route::get('/amanat/app-opens',  [AmanatDownloadController::class, 'appOpensStats'])->middleware('throttle:120,1');
+
 // Personalized outreach proposal data (unguessable lead token)
 Route::get('/proposal/{token}', [ProposalController::class, 'show'])->middleware('throttle:30,1');
 
