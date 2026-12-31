@@ -1,5 +1,5 @@
 'use client';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 
@@ -20,6 +20,16 @@ const products: { title: string; category: string; price: string; desc: string; 
 
 export default function ProductsClient() {
   const [active, setActive] = useState("All");
+  const [amanatDownloads, setAmanatDownloads] = useState(0);
+
+  useEffect(() => {
+    fetch("https://ibrahimmonir.com/api/amanat/downloads")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && typeof d.total === "number") setAmanatDownloads(d.total); })
+      .catch(() => {});
+  }, []);
+
+  const bn = (n: number) => n.toLocaleString("bn-BD");
 
   const filtered = active === "All" ? products : products.filter(p => p.category === active);
 
@@ -46,15 +56,13 @@ export default function ProductsClient() {
       {/* Product grid */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((p) => (
-          <div key={p.title} className="card overflow-hidden hover:border-[var(--primary)]/50 transition-all group">
+          <div key={p.title} className="card overflow-hidden hover:border-[var(--primary)]/50 transition-all group flex flex-col h-full">
             <div className="h-44 relative overflow-hidden" style={{ background: "var(--bg-muted)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.image} alt={p.title} loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <span className="absolute top-3 left-3 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm"
-                style={{ background: "rgba(255,255,255,0.95)", color: "#111" }}>{p.category}</span>
             </div>
-            <div className="p-6">
+            <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h3 className="font-bold text-lg">{p.title}</h3>
                 <span className="font-bold text-sm shrink-0"
@@ -71,19 +79,30 @@ export default function ProductsClient() {
                   </span>
                 ))}
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
-                  <Download size={12} /> {p.href === "/amanat" ? "Free download" : p.href ? "On GitHub" : "On request"}
-                </span>
+              {p.href === "/amanat" && amanatDownloads > 0 && (
+                <p className="text-sm font-semibold mb-3" style={{ color: "#17614B" }}>
+                  {bn(amanatDownloads)} বার ডাউনলোড হয়েছে
+                </p>
+              )}
+              <div className="mt-auto pt-1">
                 {p.href ? (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-sm font-medium" style={{ color: "var(--primary)" }}>
-                    Get It <ArrowRight size={14} />
+                  <a href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-px"
+                    style={{ background: p.href === "/amanat" ? "#17614B" : "var(--primary)" }}>
+                    <Download size={16} />
+                    {p.href === "/amanat" ? "Download App" : "Get It"}
+                    <span className="font-medium opacity-80">
+                      · {p.href === "/amanat" ? "Free" : "On GitHub"}
+                    </span>
+                    <ArrowRight size={15} />
                   </a>
                 ) : (
-                  <Link href="/contact" className="flex items-center gap-1 text-sm font-medium"
-                    style={{ color: "var(--primary)" }}>
-                    Get It <ArrowRight size={14} />
+                  <Link href="/contact"
+                    className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-bold transition-all hover:-translate-y-px"
+                    style={{ border: "1.5px solid var(--primary)", color: "var(--primary)" }}>
+                    <Download size={16} /> Get It
+                    <span className="font-medium opacity-80">· On request</span>
+                    <ArrowRight size={15} />
                   </Link>
                 )}
               </div>
