@@ -12,6 +12,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
+use App\Filament\Widgets\AmanatDownloadsWidget;
 use App\Filament\Widgets\ContactsChartWidget;
 use App\Filament\Widgets\ProjectsChartWidget;
 use App\Filament\Widgets\OutreachStatsWidget;
@@ -63,6 +64,7 @@ class AdminPanelProvider extends PanelProvider
                 ContactsChartWidget::class,
                 ProjectsChartWidget::class,
                 OutreachStatsWidget::class,
+                AmanatDownloadsWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
