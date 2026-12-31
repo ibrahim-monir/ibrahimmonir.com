@@ -14,6 +14,7 @@ use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
 use App\Filament\Widgets\ContactsChartWidget;
 use App\Filament\Widgets\ProjectsChartWidget;
+use App\Filament\Widgets\OutreachStatsWidget;
 use App\Filament\Widgets\StatsWidget;
 use Illuminate\Support\HtmlString;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -44,6 +45,8 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Publications')
                     ->icon('heroicon-o-document-text')
                     ->collapsed(),
+                NavigationGroup::make('Outreach')
+                    ->icon('heroicon-o-envelope'),
                 NavigationGroup::make('Settings')
                     ->icon('heroicon-o-cog-6-tooth')
                     ->collapsed(),
@@ -59,6 +62,7 @@ class AdminPanelProvider extends PanelProvider
                 StatsWidget::class,
                 ContactsChartWidget::class,
                 ProjectsChartWidget::class,
+                OutreachStatsWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,

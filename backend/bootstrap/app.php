@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // One-click List-Unsubscribe POSTs come from mail clients (no CSRF token).
+        $middleware->validateCsrfTokens(except: ['outreach/unsubscribe/*']);
+
         $middleware->appendToGroup('api', \App\Http\Middleware\UpdateLastSeen::class);
 
         // Send unauthenticated visitors of admin-guarded web routes to the panel login.

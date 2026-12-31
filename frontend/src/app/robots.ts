@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/login", "/register", "/forgot-password", "/reset-password", "/portal", "/portal/*", "/checkout"],
+      disallow: ["/login", "/register", "/forgot-password", "/reset-password", "/portal", "/portal/*", "/checkout", "/admin", "/admin/*", "/proposal"],
     },
     sitemap: "https://ibrahimmonir.com/sitemap.xml",
   };

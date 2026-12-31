@@ -14,11 +14,14 @@ const navCol = [
 ];
 
 const serviceCol = [
-  { href: "/services", label: "WordPress Development" },
-  { href: "/services", label: "Laravel Apps"          },
-  { href: "/services", label: "Next.js / React"       },
-  { href: "/services", label: "API Development"       },
-  { href: "/services", label: "Business Systems"      },
+  { href: "/services/wordpress-development", label: "WordPress Development" },
+  { href: "/services/ecommerce-solutions",   label: "E-Commerce Solutions"  },
+  { href: "/services/laravel-development",   label: "Laravel Development"   },
+  { href: "/services/nextjs-react-apps",     label: "Next.js / React Apps"  },
+  { href: "/services/saas-platforms",        label: "SaaS Platforms"        },
+  { href: "/services/api-development",       label: "API Development"       },
+  { href: "/services/plugins-themes",        label: "Plugins & Themes"      },
+  { href: "/services/business-systems",      label: "Business Systems"      },
 ];
 
 const productCol = [

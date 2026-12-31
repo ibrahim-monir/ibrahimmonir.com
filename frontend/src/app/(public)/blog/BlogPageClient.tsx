@@ -1,5 +1,5 @@
 'use client';
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Search, Calendar, User, ArrowRight } from "lucide-react";
 
@@ -37,9 +37,28 @@ export default function BlogPageClient({
 }) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [liveCategories, setLiveCategories] = useState<Category[]>(categories);
+  // Runtime refresh: static export bakes the list at build time; re-fetch
+  // live API on mount so new/edited posts appear without a redeploy.
+  useEffect(() => {
+    let cancelled = false;
+    const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api";
+    fetch(`${api}/blog?per_page=50`, { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !Array.isArray(data?.data) || data.data.length === 0) return;
+        setPosts(data.data);
+        const map = new Map<number, Category>();
+        for (const post of data.data as Post[]) if (post.category) map.set(post.category.id, post.category);
+        if (map.size) setLiveCategories(Array.from(map.values()));
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   const filtered = useMemo(() => {
-    return initialPosts.filter((p) => {
+    return posts.filter((p) => {
       const matchCat = !activeCategory || p.category?.slug === activeCategory;
       const matchSearch =
         !search ||
@@ -47,7 +66,7 @@ export default function BlogPageClient({
         (p.excerpt ?? "").toLowerCase().includes(search.toLowerCase());
       return matchCat && matchSearch;
     });
-  }, [initialPosts, search, activeCategory]);
+  }, [posts, search, activeCategory]);
 
   return (
     <div className="py-16">
@@ -85,7 +104,7 @@ export default function BlogPageClient({
           >
             All
           </button>
-          {categories.map((cat) => (
+          {liveCategories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(activeCategory === cat.slug ? null : cat.slug)}

@@ -20,6 +20,14 @@ class ContentExport extends Command
      */
     public const ALLOWED = ['services', 'testimonials', 'media'];
 
+    /**
+     * Operational outreach data (leads, messages, events, suppressions,
+     * campaigns, templates) must NEVER travel via content sync — live leads
+     * would be overwritten by a git pull. Templates are recreated by
+     * OutreachTemplateSeeder instead of syncing.
+     */
+    public const EXCLUDED_PREFIXES = ['outreach_'];
+
     public function handle(): int
     {
         $path = $this->option('path') ?: database_path('content.json');
@@ -31,6 +39,9 @@ class ContentExport extends Command
             ->map(fn ($t) => $this->scopeToDatabase($t, $database))
             ->filter()
             ->filter(fn ($t) => in_array($t, self::ALLOWED, true))
+            ->reject(fn ($t) => collect(self::EXCLUDED_PREFIXES)->contains(
+                fn ($prefix) => str_starts_with($t, $prefix)
+            ))
             ->unique()
             ->sort()
             ->values();

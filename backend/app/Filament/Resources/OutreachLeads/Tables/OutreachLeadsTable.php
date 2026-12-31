@@ -1,0 +1,135 @@
+<?php
+
+namespace App\Filament\Resources\OutreachLeads\Tables;
+
+use App\Jobs\SendOutreachMessage;
+use App\Models\OutreachLead;
+use App\Models\OutreachMessage;
+use App\Models\OutreachTemplate;
+use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
+use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteBulkAction;
+use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Collection;
+
+class OutreachLeadsTable
+{
+    public static function configure(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('business_name')->searchable()->sortable()->limit(32),
+                TextColumn::make('country')->badge()->sortable(),
+                TextColumn::make('niche')->searchable()->toggleable(),
+                TextColumn::make('website_status')->label('Website')->badge()
+                    ->color(fn (?string $state) => match ($state) {
+                        'none' => 'danger',
+                        'outdated', 'slow', 'no_ecommerce' => 'warning',
+                        'ok' => 'success',
+                        default => 'gray',
+                    }),
+                TextColumn::make('email')->searchable()->copyable()->limit(30),
+                TextColumn::make('suggested_service')->label('Service')->badge()->toggleable(),
+                TextColumn::make('priority')->badge()
+                    ->color(fn (string $state) => match ($state) {
+                        'high' => 'danger', 'medium' => 'warning', default => 'gray',
+                    })->sortable(),
+                TextColumn::make('status')->badge()
+                    ->color(fn (string $state) => match ($state) {
+                        'new' => 'gray',
+                        'contacted' => 'info',
+                        'replied', 'meeting', 'proposal_sent' => 'warning',
+                        'won' => 'success',
+                        'lost', 'unsubscribed', 'bounced' => 'danger',
+                        default => 'gray',
+                    })->sortable(),
+                TextColumn::make('last_contacted_at')->label('Last contacted')
+                    ->dateTime('d M Y')->sortable()->placeholder('—'),
+                TextColumn::make('next_followup_at')->label('Follow-up')
+                    ->dateTime('d M Y')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('score')->sortable()->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->defaultSort('created_at', 'desc')
+            ->filters([
+                SelectFilter::make('country')
+                    ->options(fn () => OutreachLead::query()->whereNotNull('country')
+                        ->distinct()->orderBy('country')->pluck('country', 'country')),
+                SelectFilter::make('status')
+                    ->options(array_combine(OutreachLead::STATUSES, OutreachLead::STATUSES)),
+                SelectFilter::make('priority')
+                    ->options(['high' => 'High', 'medium' => 'Medium', 'low' => 'Low']),
+                SelectFilter::make('niche')
+                    ->options(fn () => OutreachLead::query()->whereNotNull('niche')
+                        ->distinct()->orderBy('niche')->pluck('niche', 'niche')),
+            ])
+            ->recordActions([
+                Action::make('sendProposal')
+                    ->label('Send proposal')
+                    ->icon(Heroicon::OutlinedEnvelope)
+                    ->color('success')
+                    ->form([self::templateSelect()])
+                    ->action(function (OutreachLead $record, array $data): void {
+                        self::queueSends(collect([$record]), (int) $data['template_id']);
+                    }),
+                EditAction::make(),
+            ])
+            ->toolbarActions([
+                BulkActionGroup::make([
+                    BulkAction::make('sendProposalBulk')
+                        ->label('Send proposal')
+                        ->icon(Heroicon::OutlinedEnvelope)
+                        ->color('success')
+                        ->form([self::templateSelect()])
+                        ->action(function (Collection $records, array $data): void {
+                            self::queueSends($records, (int) $data['template_id']);
+                        })
+                        ->deselectRecordsAfterCompletion(),
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    private static function templateSelect(): Select
+    {
+        return Select::make('template_id')
+            ->label('Template')
+            ->options(fn () => OutreachTemplate::where('is_active', true)
+                ->orderBy('language')->orderBy('name')
+                ->pluck('name', 'id'))
+            ->required()
+            ->helperText(fn () => 'Daily cap: ' . OutreachMessage::sentTodayCount()
+                . ' sent today, ' . OutreachMessage::remainingToday() . ' remaining.');
+    }
+
+    /** Queue sends up to today's remaining cap; report what was skipped. */
+    private static function queueSends(Collection $leads, int $templateId): void
+    {
+        $remaining = OutreachMessage::remainingToday();
+        $contactable = $leads->reject(
+            fn (OutreachLead $lead) => $lead->isSuppressed()
+                || in_array($lead->status, ['unsubscribed', 'bounced'], true)
+        );
+
+        $toSend = $contactable->take($remaining);
+        foreach ($toSend as $lead) {
+            SendOutreachMessage::dispatch($lead->id, $templateId);
+        }
+
+        $skipped = $leads->count() - $toSend->count();
+        Notification::make()
+            ->title("Queued {$toSend->count()} proposal email(s)")
+            ->body($skipped > 0
+                ? "{$skipped} skipped (suppressed/unsubscribed or daily cap of "
+                    . config('outreach.daily_cap') . ' reached).'
+                : 'They will send via the queue within a minute.')
+            ->success()
+            ->send();
+    }
+}
