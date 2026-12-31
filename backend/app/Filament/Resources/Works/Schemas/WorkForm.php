@@ -39,6 +39,7 @@ class WorkForm
                                 'SaaS'       => 'SaaS',
                                 'Plugin'     => 'Plugin',
                                 'API'        => 'API',
+                                'App'        => 'App',
                                 'Other'      => 'Other',
                             ])
                             ->searchable(),
