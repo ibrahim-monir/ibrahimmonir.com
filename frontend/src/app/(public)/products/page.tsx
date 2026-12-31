@@ -4,7 +4,7 @@ import ProductsClient from "./ProductsClient";
 
 export const metadata: Metadata = {
   title: "Products",
-  description: "Free WordPress and WooCommerce plugins built by Ibrahim Monir.",
+  description: "Free apps and WordPress/WooCommerce plugins built by Ibrahim Monir, including the Amanat savings challenge Android app.",
 };
 
 export default function ProductsPage() {
@@ -15,9 +15,9 @@ export default function ProductsPage() {
           <span className="badge mb-4 inline-flex">
             <Package size={13} /> Products
           </span>
-          <h1 className="section-title mb-4">WordPress &amp; WooCommerce Plugins</h1>
+          <h1 className="section-title mb-4">Apps, Plugins &amp; Tools</h1>
           <p className="section-subtitle mx-auto">
-            Plugins I built and use on real client sites, free to download from GitHub.
+            Products I built and use myself — from the Amanat savings app to free WordPress and WooCommerce plugins.
           </p>
         </div>
 

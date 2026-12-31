@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 
-const categories = ["All", "WordPress", "WooCommerce"];
+const categories = ["All", "Android App", "WordPress", "WooCommerce"];
 
 // Ibrahim's own plugins. `href` is the public repo; without one, "Get It"
 // goes to the contact page.
@@ -11,6 +11,7 @@ const categories = ["All", "WordPress", "WooCommerce"];
 const IMG = "/storage/media/2026/11";
 
 const products: { title: string; category: string; price: string; desc: string; tags: string[]; href?: string; image: string }[] = [
+  { title: "Amanat — Savings Challenge App (আমানত)", category: "Android App", price: "Free", desc: "365-day savings challenge: save ৳1 on day 1, ৳2 on day 2... ৳66,795 in a year. Fully offline Bangla UI, smart reminders, streaks, family profiles and optional Google Drive sync.", tags: ["Android", "Offline-first", "Bangla UI"], href: "/amanat", image: "/amanat/feature-graphic.png" },
   { title: "Smart Blogger Toolkit",      category: "WordPress",   price: "Free", desc: "Modular toolkit for bloggers: reading time, SEO basics, auto table of contents, related posts, Rank Math integration and a redirect manager.", tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-blogger-toolkit", image: `${IMG}/smart-blogger-toolkit.jpg` },
   { title: "Smart WP Migration",         category: "WordPress",   price: "Free", desc: "Back up, export and import a full WordPress site (database + files) as a single .wpress package.",                                            tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-wp-migration", image: `${IMG}/smart-wp-migration.jpg` },
   { title: "Ultra Addons for Side Cart", category: "WooCommerce", price: "Free", desc: "10+ add-ons for the WooCommerce side cart: extra cart features and upsells.",                                                                 tags: ["WooCommerce", "PHP", "JS"], href: "https://github.com/ibrahim-monir/Ultra-Addons-for-Side-Cart-Woocommerce", image: `${IMG}/ultra-addons-side-cart.jpg` },
@@ -73,7 +74,7 @@ export default function ProductsClient() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs flex items-center gap-1" style={{ color: "var(--text-muted)" }}>
-                  <Download size={12} /> {p.href ? "On GitHub" : "On request"}
+                  <Download size={12} /> {p.href === "/amanat" ? "Free download" : p.href ? "On GitHub" : "On request"}
                 </span>
                 {p.href ? (
                   <a href={p.href} target="_blank" rel="noopener noreferrer"
