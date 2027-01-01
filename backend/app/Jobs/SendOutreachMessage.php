@@ -27,6 +27,7 @@ class SendOutreachMessage implements ShouldQueue
         public int $leadId,
         public int $templateId,
         public ?int $campaignId = null,
+        public ?int $messageId = null,
     ) {}
 
     public function handle(): void
@@ -41,8 +42,8 @@ class SendOutreachMessage implements ShouldQueue
             return;
         }
 
-        // Create the message first so tracking links can embed its token.
-        $message = OutreachMessage::create([
+        $message = $this->messageId ? OutreachMessage::find($this->messageId) : null;
+        $message ??= OutreachMessage::create([
             'lead_id' => $lead->id,
             'campaign_id' => $this->campaignId,
             'template_id' => $template->id,
