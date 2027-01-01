@@ -20,6 +20,9 @@
     # EndpointResolver::prefix()) that isn't under any of those -- without
     # this, Livewire's own script tag 404s and every Filament admin page
     # loads with no interactivity.
+    # Amanat version.json is served dynamically by Laravel (admin release
+    # control) -- must win over any stale static file in amanat/.
+    RewriteRule ^amanat/version\.json$ /app/index.php [L]
     RewriteRule ^storage/(.*)$ /app/storage/$1 [L]
     RewriteRule ^(api|admin|up|sanctum)(/.*)?$ /app/index.php [L]
     RewriteRule ^livewire-[0-9a-f]{8}(/.*)?$ /app/index.php [L]
