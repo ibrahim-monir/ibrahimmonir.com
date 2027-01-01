@@ -28,7 +28,7 @@ class OutreachTemplate extends Model
     public function renderFor(OutreachLead $lead, ?string $proposalUrl = null): array
     {
         $vars = [
-            '{business_name}' => $lead->business_name,
+            '{business_name}' => (string) ($lead->business_name ?: ''),
             '{niche}' => $lead->niche ?: ($this->language === 'bn' ? 'আপনাদের ব্যবসা' : 'your business'),
             '{website_issue}' => $this->websiteIssue($lead),
             '{service}' => $lead->suggested_service ?: ($this->segment ?: 'website'),
@@ -37,8 +37,8 @@ class OutreachTemplate extends Model
         ];
 
         return [
-            'subject' => strtr($this->subject, $vars),
-            'body' => strtr($this->body, $vars),
+            'subject' => strtr((string) $this->subject, $vars),
+            'body' => strtr((string) $this->body, $vars),
         ];
     }
 

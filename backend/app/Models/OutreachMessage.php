@@ -47,8 +47,16 @@ class OutreachMessage extends Model
         return static::where('status', 'sent')->whereDate('sent_at', today())->count();
     }
 
+    /** Effective daily cap; a misconfigured 0/empty value falls back to 10. */
+    public static function dailyCap(): int
+    {
+        $cap = (int) config('outreach.daily_cap', 10);
+
+        return $cap > 0 ? $cap : 10;
+    }
+
     public static function remainingToday(): int
     {
-        return max(0, (int) config('outreach.daily_cap', 20) - static::sentTodayCount());
+        return max(0, static::dailyCap() - static::sentTodayCount());
     }
 }
