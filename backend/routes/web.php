@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\Api\AmanatDownloadController;
 use App\Http\Controllers\InvoiceDocumentController;
 use App\Http\Controllers\OutreachController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/amanat/version.json', [AmanatDownloadController::class, 'version'])
+    ->name('amanat.version');
 
 Route::get('/', function () {
     return view('welcome');
