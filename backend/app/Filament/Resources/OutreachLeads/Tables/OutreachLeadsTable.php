@@ -104,8 +104,9 @@ class OutreachLeadsTable
                 ->orderBy('language')->orderBy('name')
                 ->pluck('name', 'id'))
             ->required()
-            ->helperText(fn () => 'Daily cap: ' . OutreachMessage::sentTodayCount()
-                . ' sent today, ' . OutreachMessage::remainingToday() . ' remaining.');
+            ->helperText(fn () => 'Daily cap: ' . OutreachMessage::dailyCap()
+                . ', ' . OutreachMessage::sentTodayCount() . ' sent today, '
+                . OutreachMessage::remainingToday() . ' remaining.');
     }
 
     /** Queue sends up to today's remaining cap; report what was skipped. */
@@ -118,18 +119,29 @@ class OutreachLeadsTable
         );
 
         $toSend = $contactable->take($remaining);
+        $queued = 0;
+        $errors = [];
         foreach ($toSend as $lead) {
-            SendOutreachMessage::dispatch($lead->id, $templateId);
+            try {
+                // Force the database queue: a misconfigured sync connection
+                // would send inline and surface mail errors as a page error.
+                SendOutreachMessage::dispatch($lead->id, $templateId)
+                    ->onConnection('database');
+                $queued++;
+            } catch (\Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
         }
 
-        $skipped = $leads->count() - $toSend->count();
-        Notification::make()
-            ->title("Queued {$toSend->count()} proposal email(s)")
-            ->body($skipped > 0
-                ? "{$skipped} skipped (suppressed/unsubscribed or daily cap of "
-                    . config('outreach.daily_cap') . ' reached).'
-                : 'They will send via the queue within a minute.')
-            ->success()
-            ->send();
+        $skipped = $leads->count() - $queued;
+        $notification = Notification::make()
+            ->title("Queued {$queued} proposal email(s)")
+            ->body($errors !== []
+                ? 'Queue error: ' . $errors[0]
+                : ($skipped > 0
+                    ? "{$skipped} skipped (suppressed/unsubscribed or daily cap of "
+                        . OutreachMessage::dailyCap() . ' reached).'
+                    : 'They will send via the queue within a minute.'));
+        ($errors !== [] ? $notification->danger() : $notification->success())->send();
     }
 }

@@ -10,8 +10,10 @@ return [
     'from_name' => env('OUTREACH_FROM_NAME', 'Ibrahim Monir'),
     'reply_to' => env('OUTREACH_REPLY_TO', 'hello@ibrahimmonir.com'),
 
-    // Warm-up cap: max outreach emails sent per calendar day.
-    'daily_cap' => (int) env('OUTREACH_DAILY_CAP', 20),
+    // Warm-up cap: max outreach emails sent per calendar day. An empty or
+    // invalid env value (e.g. OUTREACH_DAILY_CAP= left blank in .env) must
+    // never silently become 0 and block every send — fall back to 10.
+    'daily_cap' => ($cap = (int) env('OUTREACH_DAILY_CAP', 10)) > 0 ? $cap : 10,
 
     // Public base URL of THIS backend (tracking pixel / click / unsubscribe
     // links in emails point here). Defaults to APP_URL.

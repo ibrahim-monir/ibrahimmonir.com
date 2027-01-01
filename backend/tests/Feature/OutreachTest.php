@@ -126,6 +126,22 @@ class OutreachTest extends TestCase
             OutreachMessage::where('lead_id', $b->id)->value('error'));
     }
 
+    public function test_zero_daily_cap_config_falls_back_to_warmup_cap(): void
+    {
+        // Regression: empty OUTREACH_DAILY_CAP in .env parsed to 0 and
+        // blocked every send ("Daily cap: 0", nothing queued).
+        config(['outreach.daily_cap' => 0]);
+        $this->assertSame(10, OutreachMessage::dailyCap());
+        $this->assertSame(10, OutreachMessage::remainingToday());
+
+        Mail::fake();
+        $lead = $this->makeLead(['business_name' => '', 'niche' => null,
+            'suggested_service' => null, 'country' => null]);
+        (new SendOutreachMessage($lead->id, $this->makeTemplate()->id))->handle();
+        Mail::assertSentCount(1);
+        $this->assertSame('sent', OutreachMessage::firstOrFail()->status);
+    }
+
     public function test_unsubscribe_flow_suppresses_and_marks_lead(): void
     {
         $lead = $this->makeLead();
