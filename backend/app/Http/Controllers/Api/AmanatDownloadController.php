@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AmanatAppOpen;
 use App\Models\AmanatDownload;
 use App\Models\AmanatRelease;
+use App\Models\AmanatVisit;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -79,6 +80,29 @@ class AmanatDownloadController extends Controller
                 'today' => AmanatAppOpen::todayCount(),
             ])
             ->header('Cache-Control', 'public, max-age=30');
+    }
+
+    /**
+     * Count one /amanat landing visit (humans only). Privacy-friendly:
+     * only a salted daily hash is kept for the unique count — no IP/UA
+     * stored, and totals are admin-only (never returned here).
+     */
+    public function visit(Request $request): JsonResponse
+    {
+        $ua = (string) $request->userAgent();
+
+        if ($ua !== '' && ! preg_match(self::BOT_PATTERN, $ua)) {
+            $hash = hash('sha256', implode('|', [
+                AmanatVisit::todayDhaka(),
+                (string) $request->ip(),
+                $ua,
+                (string) config('app.key'),
+            ]));
+
+            AmanatVisit::recordVisit($hash);
+        }
+
+        return response()->json(['ok' => true]);
     }
 
     /** Public counter for landing / Products card display. */

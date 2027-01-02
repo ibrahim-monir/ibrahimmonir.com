@@ -53,6 +53,9 @@ Route::get('/amanat/downloads', [AmanatDownloadController::class, 'stats'])->mid
 Route::post('/amanat/app-open',  [AmanatDownloadController::class, 'appOpen'])->middleware('throttle:60,1');
 Route::get('/amanat/app-opens',  [AmanatDownloadController::class, 'appOpensStats'])->middleware('throttle:120,1');
 
+// Amanat landing visit counter (bot-filtered, admin-only stats)
+Route::post('/amanat/visit',     [AmanatDownloadController::class, 'visit'])->middleware('throttle:60,1');
+
 // Personalized outreach proposal data (unguessable lead token)
 Route::get('/proposal/{token}', [ProposalController::class, 'show'])->middleware('throttle:30,1');
 
