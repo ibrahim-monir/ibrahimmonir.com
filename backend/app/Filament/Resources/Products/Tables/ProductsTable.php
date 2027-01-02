@@ -2,6 +2,9 @@
 
 namespace App\Filament\Resources\Products\Tables;
 
+use App\Filament\Resources\Products\Schemas\ProductForm;
+use App\Models\Product;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -19,27 +22,32 @@ class ProductsTable
         return $table
             ->columns([
                 ImageColumn::make('image')->size(48)->rounded(),
-                TextColumn::make('title')->searchable()->sortable(),
+                TextColumn::make('title')->searchable()->sortable()
+                    ->description(fn (Product $r) => '/products/' . $r->slug),
                 TextColumn::make('category')->badge()
-                    ->colors(['info' => 'theme', 'warning' => 'plugin', 'success' => 'system', 'gray' => 'script']),
-                TextColumn::make('price')->money('USD')->sortable(),
+                    ->formatStateUsing(fn (?string $state) => ProductForm::categories()[$state] ?? $state),
+                TextColumn::make('price_label')->label('Price')
+                    ->state(fn (Product $r) => $r->displayPrice()),
                 TextColumn::make('downloads')->sortable(),
                 BooleanColumn::make('is_featured')->label('Featured'),
                 BooleanColumn::make('is_active')->label('Active'),
+                TextColumn::make('sort_order')->label('Sort')->sortable()->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')->date()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                SelectFilter::make('category')->options([
-                    'theme'  => 'Theme',
-                    'plugin' => 'Plugin',
-                    'system' => 'System',
-                    'script' => 'Script',
-                ]),
+                SelectFilter::make('category')->options(ProductForm::categories()),
                 TernaryFilter::make('is_featured')->label('Featured'),
                 TernaryFilter::make('is_active')->label('Active'),
             ])
-            ->defaultSort('created_at', 'desc')
-            ->recordActions([EditAction::make()])
+            ->defaultSort('sort_order', 'asc')
+            ->recordActions([
+                Action::make('landing')
+                    ->label('Landing')
+                    ->icon('heroicon-o-globe-alt')
+                    ->url(fn (Product $r) => $r->landingUrl())
+                    ->openUrlInNewTab(),
+                EditAction::make(),
+            ])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);
     }
 }

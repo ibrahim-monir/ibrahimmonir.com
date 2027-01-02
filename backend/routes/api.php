@@ -35,6 +35,9 @@ Route::get('/services/{slug}',  [ServiceController::class, 'show']);
 
 Route::get('/products',         [ProductController::class, 'index']);
 Route::get('/products/{slug}',  [ProductController::class, 'show']);
+// Per-product landing tracking (bot-filtered, admin-only stats)
+Route::post('/products/{slug}/visit', [ProductController::class, 'visit'])->middleware('throttle:60,1');
+Route::get('/products/{slug}/go',     [ProductController::class, 'go'])->middleware('throttle:60,1');
 
 Route::get('/works',            [WorkController::class, 'index']);
 Route::get('/pricing',          [PricingController::class, 'index']);
