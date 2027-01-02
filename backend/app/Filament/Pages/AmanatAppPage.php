@@ -34,8 +34,12 @@ class AmanatAppPage extends Page implements HasSchemas
 
     public array $data = [];
 
+    public array $stats = [];
+
     public function mount(): void
     {
+        $this->refreshStats();
+
         $latest = AmanatRelease::latestRelease();
 
         $this->form->fill([
@@ -48,14 +52,28 @@ class AmanatAppPage extends Page implements HasSchemas
         ]);
     }
 
-    public function form(Schema $schema): Schema
+    /**
+     * Live stats for the header card. Called on mount and then every
+     * 30 seconds by wire:poll in the blade view, so download / iPhone
+     * open counts and the live version update without a page reload.
+     * Only $this->stats changes — the release form state is untouched.
+     */
+    public function refreshStats(): void
     {
         $latest = AmanatRelease::latestRelease();
-        $dlTotal = AmanatDownload::totalCount();
-        $dlToday = AmanatDownload::todayCount();
-        $opTotal = AmanatAppOpen::totalCount();
-        $opToday = AmanatAppOpen::todayCount();
 
+        $this->stats = [
+            'version_name' => $latest?->version_name,
+            'version_code' => $latest?->version_code,
+            'dl_today' => AmanatDownload::todayCount(),
+            'dl_total' => AmanatDownload::totalCount(),
+            'op_today' => AmanatAppOpen::todayCount(),
+            'op_total' => AmanatAppOpen::totalCount(),
+        ];
+    }
+
+    public function form(Schema $schema): Schema
+    {
         $history = AmanatRelease::query()->orderByDesc('version_code')->limit(20)->get()
             ->map(fn ($r) => '<tr><td style="padding:4px 12px 4px 0">v' . e($r->version_name) . '</td>'
                 . '<td style="padding:4px 12px 4px 0">code ' . e($r->version_code) . '</td>'
@@ -65,17 +83,6 @@ class AmanatAppPage extends Page implements HasSchemas
         return $schema
             ->statePath('data')
             ->components([
-                Section::make('এখন Live আছে')->schema([
-                    Placeholder::make('current')
-                        ->hiddenLabel()
-                        ->content(new HtmlString(
-                            '<div style="font-size:20px;font-weight:700">আমানত v' . e($latest?->version_name ?? '—')
-                            . ' <span style="font-size:14px;font-weight:400">(versionCode ' . e($latest?->version_code ?? '—') . ')</span></div>'
-                            . '<div style="margin-top:8px">📥 APK Download: আজ <b>' . $dlToday . '</b> · মোট <b>' . $dlTotal . '</b>'
-                            . ' &nbsp;|&nbsp; 📱 iPhone/Web ব্যবহার: আজ <b>' . $opToday . '</b> · মোট <b>' . $opTotal . '</b></div>'
-                        )),
-                ]),
-
                 Section::make('নতুন Update Release করো')
                     ->description('Version, changelog আর নতুন APK দিয়ে নিচের বড় বাটনে চাপ দিলেই user-দের অ্যাপে update দেখাবে।')
                     ->schema([
