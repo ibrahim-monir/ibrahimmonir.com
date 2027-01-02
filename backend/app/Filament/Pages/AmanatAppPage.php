@@ -27,8 +27,8 @@ class AmanatAppPage extends Page implements HasSchemas
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-device-phone-mobile';
     protected static ?string $navigationLabel = 'আমানত App';
     protected static ?string $title = 'আমানত App — Update Release';
-    protected static string|\UnitEnum|null $navigationGroup = 'আমানত';
-    protected static ?int $navigationSort = 1;
+    protected static string|\UnitEnum|null $navigationGroup = 'Products';
+    protected static ?int $navigationSort = 3;
     protected static ?string $slug = 'amanat-app';
 
     protected string $view = 'filament.pages.amanat-app-page';

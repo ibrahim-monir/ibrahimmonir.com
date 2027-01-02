@@ -12,8 +12,8 @@ class ProductsDashboardPage extends Page
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
     protected static ?string $navigationLabel = 'Products Dashboard';
     protected static ?string $title = 'Products Dashboard';
-    protected static string|\UnitEnum|null $navigationGroup = 'Portfolio';
-    protected static ?int $navigationSort = 2;
+    protected static string|\UnitEnum|null $navigationGroup = 'Products';
+    protected static ?int $navigationSort = 1;
     protected static ?string $slug = 'products-dashboard';
 
     protected string $view = 'filament.pages.products-dashboard-page';

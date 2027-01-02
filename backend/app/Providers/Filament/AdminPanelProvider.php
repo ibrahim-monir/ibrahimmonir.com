@@ -41,6 +41,8 @@ class AdminPanelProvider extends PanelProvider
             ->navigationGroups([
                 NavigationGroup::make('Client Management')
                     ->icon('heroicon-o-users'),
+                NavigationGroup::make('Products')
+                    ->icon('heroicon-o-cube'),
                 NavigationGroup::make('Portfolio')
                     ->icon('heroicon-o-squares-2x2'),
                 NavigationGroup::make('Publications')
