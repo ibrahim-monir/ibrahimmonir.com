@@ -19,9 +19,9 @@ class ProductResource extends Resource
     protected static ?string $model = Product::class;
 
     protected static string|BackedEnum|null $navigationIcon  = Heroicon::OutlinedCube;
-    protected static ?string               $navigationLabel = 'Products';
-    protected static string|\UnitEnum|null $navigationGroup = 'Portfolio';
-    protected static ?int                  $navigationSort  = 3;
+    protected static ?string               $navigationLabel = 'All Products';
+    protected static string|\UnitEnum|null $navigationGroup = 'Products';
+    protected static ?int                  $navigationSort  = 2;
 
     public static function form(Schema $schema): Schema
     {
