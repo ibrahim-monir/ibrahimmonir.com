@@ -239,4 +239,14 @@ class OutreachTest extends TestCase
         $this->assertDatabaseMissing('outreach_leads', ['email' => 'x@example.com']);
         @unlink($path);
     }
+
+    public function test_job_reuses_precreated_message_row(): void
+    {
+        Mail::fake();
+        $lead = $this->makeLead(); $template = $this->makeTemplate();
+        $message = OutreachMessage::create(['lead_id' => $lead->id, 'template_id' => $template->id, 'subject' => $template->subject, 'status' => 'queued']);
+        (new SendOutreachMessage($lead->id, $template->id, null, $message->id))->handle();
+        $this->assertSame(1, OutreachMessage::count());
+        $this->assertSame('sent', $message->fresh()->status);
+    }
 }

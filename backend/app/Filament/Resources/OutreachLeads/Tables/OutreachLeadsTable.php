@@ -18,6 +18,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as SupportCollection;
+use Illuminate\Support\Facades\Log;
 
 class OutreachLeadsTable
 {
@@ -110,37 +112,41 @@ class OutreachLeadsTable
     }
 
     /** Queue sends up to today's remaining cap; report what was skipped. */
-    private static function queueSends(Collection $leads, int $templateId): void
+    private static function queueSends(SupportCollection $leads, int $templateId): void
     {
-        $remaining = OutreachMessage::remainingToday();
-        $contactable = $leads->reject(
-            fn (OutreachLead $lead) => $lead->isSuppressed()
-                || in_array($lead->status, ['unsubscribed', 'bounced'], true)
-        );
-
-        $toSend = $contactable->take($remaining);
-        $queued = 0;
-        $errors = [];
-        foreach ($toSend as $lead) {
+        try {
+            $remaining = OutreachMessage::remainingToday();
+            $contactable = $leads->reject(
+                fn (OutreachLead $lead) => $lead->isSuppressed()
+                    || in_array($lead->status, ['unsubscribed', 'bounced'], true)
+            );
+        } catch (\Throwable $e) {
+            Log::error('Outreach queueSends pre-check failed', ['exception' => $e]);
+            Notification::make()->title('Send failed')
+                ->body(get_class($e) . ': ' . $e->getMessage())->danger()->send();
+            return;
+        }
+        $template = OutreachTemplate::find($templateId);
+        $queued = 0; $errors = [];
+        foreach ($contactable->take($remaining) as $lead) {
+            $message = OutreachMessage::create([
+                'lead_id' => $lead->id, 'template_id' => $templateId,
+                'subject' => $template?->subject ?? '', 'status' => 'queued',
+            ]);
             try {
-                // Force the database queue: a misconfigured sync connection
-                // would send inline and surface mail errors as a page error.
-                SendOutreachMessage::dispatch($lead->id, $templateId)
+                SendOutreachMessage::dispatch($lead->id, $templateId, null, $message->id)
                     ->onConnection('database');
                 $queued++;
             } catch (\Throwable $e) {
-                $errors[] = $e->getMessage();
+                Log::error('Outreach dispatch failed', ['lead_id' => $lead->id, 'message_id' => $message->id, 'exception' => $e]);
+                $message->update(['status' => 'failed', 'error' => 'dispatch: ' . get_class($e) . ': ' . $e->getMessage()]);
+                $errors[] = get_class($e) . ': ' . $e->getMessage();
             }
         }
-
         $skipped = $leads->count() - $queued;
-        $notification = Notification::make()
-            ->title("Queued {$queued} proposal email(s)")
-            ->body($errors !== []
-                ? 'Queue error: ' . $errors[0]
-                : ($skipped > 0
-                    ? "{$skipped} skipped (suppressed/unsubscribed or daily cap of "
-                        . OutreachMessage::dailyCap() . ' reached).'
+        $notification = Notification::make()->title("Queued {$queued} proposal email(s)")
+            ->body($errors !== [] ? 'Queue error: ' . $errors[0]
+                : ($skipped > 0 ? "{$skipped} skipped (suppressed/unsubscribed or daily cap of " . OutreachMessage::dailyCap() . ' reached).'
                     : 'They will send via the queue within a minute.'));
         ($errors !== [] ? $notification->danger() : $notification->success())->send();
     }
