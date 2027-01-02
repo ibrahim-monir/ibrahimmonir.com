@@ -94,6 +94,32 @@ class OutreachTest extends TestCase
         $this->assertDatabaseHas('outreach_events', ['lead_id' => $lead->id, 'type' => 'sent']);
     }
 
+    public function test_outreach_mail_views_actually_render(): void
+    {
+        // Mail::fake() never renders views, so a Blade compile error in the
+        // html/text templates would only surface as a failed live send.
+        config(['outreach.whatsapp' => '8801928835756']);
+        $lead = $this->makeLead();
+        $message = OutreachMessage::create([
+            'lead_id' => $lead->id,
+            'subject' => 'Test subject',
+            'status' => 'queued',
+            'body_snapshot' => "আসসালামু আলাইকুম,\n\nআপনার প্রস্তাব:\n\nhttps://ibrahimmonir.com/proposal?t=test\n\nধন্যবাদান্তে\nIbrahim Monir",
+        ]);
+
+        $html = (new OutreachMail($message->fresh(['lead'])))->render();
+        $this->assertStringContainsString('আপনার প্রস্তাবটি দেখুন', $html);
+        $this->assertStringContainsString('wa.me/8801928835756', $html);
+
+        $text = view('emails.outreach-text', [
+            'bodyText' => $message->body_snapshot,
+            'unsubscribeUrl' => 'https://ibrahimmonir.com/outreach/unsubscribe/' . $lead->token,
+        ])->render();
+        $this->assertStringContainsString('+8801928835756 (WhatsApp)', $text);
+        $this->assertStringNotContainsString('@if', $text);
+        $this->assertStringNotContainsString('@endif', $text);
+    }
+
     public function test_suppression_blocks_send_job(): void
     {
         Mail::fake();
