@@ -29,7 +29,9 @@ class OutreachMessagesTable
                 TextColumn::make('sent_at')->dateTime('d M Y H:i')->sortable()->placeholder('—'),
                 TextColumn::make('opens_count')->label('Opens')->sortable(),
                 TextColumn::make('clicks_count')->label('Clicks')->sortable(),
-                TextColumn::make('error')->limit(30)->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('error')->label('Failure reason')->wrap()->limit(60)
+                    ->tooltip(fn ($record) => $record->error)
+                    ->placeholder('—')->toggleable(),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
