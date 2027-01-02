@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\ProposalController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\BaytulQuranController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\ServiceController;
 use App\Http\Controllers\Api\PricingController;
@@ -73,6 +74,13 @@ Route::get('/visitor/messages',  [VisitorChatController::class, 'messages']);
 Route::post('/visitor/messages', [VisitorChatController::class, 'send']);
 Route::get('/visitor/unread',    [VisitorChatController::class, 'unread']);
 
+// Quran Academy — Online Quran Learning Platform (public catalog + enrollment)
+Route::get('/quran-academy/courses',        [BaytulQuranController::class, 'courses']);
+Route::get('/quran-academy/courses/{slug}', [BaytulQuranController::class, 'course']);
+Route::get('/quran-academy/teachers',       [BaytulQuranController::class, 'teachers']);
+Route::get('/quran-academy/stats',          [BaytulQuranController::class, 'stats']);
+Route::post('/quran-academy/enroll',        [BaytulQuranController::class, 'enroll'])->middleware('throttle:10,1');
+
 // Authenticated routes
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
@@ -102,4 +110,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/invoices',      [InvoiceController::class, 'index']);
     Route::get('/invoices/{id}', [InvoiceController::class, 'show']);
+
+    // Quran Academy — student + teacher (Sanctum)
+    Route::get('/quran-academy/me',                              [BaytulQuranController::class, 'me']);
+    Route::get('/quran-academy/my-courses/{slug}/lessons',       [BaytulQuranController::class, 'myLessons']);
+    Route::post('/quran-academy/lessons/{id}/complete',          [BaytulQuranController::class, 'completeLesson']);
+    Route::get('/quran-academy/teacher',                         [BaytulQuranController::class, 'teacherDashboard']);
+    Route::post('/quran-academy/teacher/courses/{slug}/lessons', [BaytulQuranController::class, 'teacherAddLesson']);
 });

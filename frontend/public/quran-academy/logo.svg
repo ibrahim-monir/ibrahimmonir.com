@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Quran Academy logo">
+  <defs>
+    <linearGradient id="bqLogoGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#075e46"/>
+      <stop offset="1" stop-color="#063f31"/>
+    </linearGradient>
+    <linearGradient id="bqLogoGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd97a"/>
+      <stop offset="1" stop-color="#f2b544"/>
+    </linearGradient>
+  </defs>
+  <!-- arch badge -->
+  <path d="M120 8 C150 38 196 58 196 116 L196 196 Q196 232 160 232 L80 232 Q44 232 44 196 L44 116 C44 58 90 38 120 8 Z" fill="url(#bqLogoGreen)"/>
+  <path d="M120 24 C146 50 182 68 182 116 L182 194 Q182 218 158 218 L82 218 Q58 218 58 194 L58 116 C58 68 94 50 120 24 Z" fill="none" stroke="url(#bqLogoGold)" stroke-width="3"/>
+  <!-- crescent -->
+  <path d="M132 52 a20 20 0 1 0 12 34 a16 16 0 1 1 -12 -34 Z" fill="url(#bqLogoGold)"/>
+  <circle cx="146" cy="60" r="4" fill="#ffd97a"/>
+  <!-- open Quran -->
+  <path d="M120 118 C104 104 82 100 66 106 L66 176 C82 170 104 174 120 188 C136 174 158 170 174 176 L174 106 C158 100 136 104 120 118 Z" fill="#fff8e7"/>
+  <path d="M120 118 L120 188" stroke="#e3c98a" stroke-width="3"/>
+  <path d="M120 118 C104 104 82 100 66 106 L66 176 C82 170 104 174 120 188 C136 174 158 170 174 176 L174 106 C158 100 136 104 120 118 Z" fill="none" stroke="url(#bqLogoGold)" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- text lines on pages -->
+  <g stroke="#075e46" stroke-width="3.5" stroke-linecap="round" opacity="0.75">
+    <path d="M78 122 C90 118 102 120 110 126"/>
+    <path d="M78 138 C90 134 102 136 110 142"/>
+    <path d="M78 154 C90 150 102 152 110 158"/>
+    <path d="M130 126 C138 120 150 118 162 122"/>
+    <path d="M130 142 C138 136 150 134 162 138"/>
+    <path d="M130 158 C138 152 150 150 162 154"/>
+  </g>
+  <!-- rehal stand -->
+  <path d="M84 204 L156 188 M156 204 L84 188" stroke="url(#bqLogoGold)" stroke-width="6" stroke-linecap="round"/>
+</svg>

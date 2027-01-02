@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Quran Academy banner">
+  <defs>
+    <linearGradient id="bqBannerBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#063f31"/>
+      <stop offset="0.55" stop-color="#075e46"/>
+      <stop offset="1" stop-color="#0a7a58"/>
+    </linearGradient>
+    <linearGradient id="bqBannerGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd97a"/>
+      <stop offset="1" stop-color="#f2b544"/>
+    </linearGradient>
+    <pattern id="bqStars" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M60 18 L68 44 L94 52 L68 60 L60 86 L52 60 L26 52 L52 44 Z" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+      <circle cx="10" cy="105" r="3" fill="#ffffff" fill-opacity="0.06"/>
+      <circle cx="108" cy="12" r="3" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bqBannerBg)"/>
+  <rect width="1200" height="675" fill="url(#bqStars)"/>
+  <circle cx="1040" cy="90" r="260" fill="#f2b544" fill-opacity="0.10"/>
+  <circle cx="90" cy="620" r="220" fill="#f2b544" fill-opacity="0.08"/>
+
+  <!-- mosque silhouette -->
+  <g fill="#042e23" fill-opacity="0.55">
+    <rect x="0" y="560" width="1200" height="115"/>
+    <path d="M820 560 L820 430 Q820 380 880 350 Q900 300 920 262 Q940 300 960 350 Q1020 380 1020 430 L1020 560 Z"/>
+    <rect x="760" y="470" width="150" height="90"/>
+    <rect x="930" y="470" width="150" height="90"/>
+    <rect x="700" y="330" width="26" height="230"/>
+    <path d="M688 330 Q713 282 738 330 Z"/>
+    <rect x="1114" y="330" width="26" height="230"/>
+    <path d="M1102 330 Q1127 282 1152 330 Z"/>
+  </g>
+  <g fill="#ffd97a">
+    <path d="M932 232 a17 17 0 1 0 10 29 a13.5 13.5 0 1 1 -10 -29 Z"/>
+    <rect x="918" y="252" width="4" height="14"/>
+    <circle cx="713" cy="282" r="6"/>
+    <circle cx="1127" cy="282" r="6"/>
+    <path d="M895 560 L895 492 Q895 466 920 452 Q945 466 945 492 L945 560 Z" fill="#f2b544" fill-opacity="0.85"/>
+    <path d="M800 560 L800 512 Q800 494 815 486 Q830 494 830 512 L830 560 Z" fill="#f2b544" fill-opacity="0.6"/>
+    <path d="M1010 560 L1010 512 Q1010 494 1025 486 Q1040 494 1040 512 L1040 560 Z" fill="#f2b544" fill-opacity="0.6"/>
+  </g>
+
+  <!-- hanging lanterns -->
+  <g stroke="#f2b544" stroke-width="3">
+    <line x1="120" y1="0" x2="120" y2="70"/>
+    <line x1="210" y1="0" x2="210" y2="110"/>
+  </g>
+  <g>
+    <path d="M120 70 L142 96 L136 150 L104 150 L98 96 Z" fill="none" stroke="url(#bqBannerGold)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="120" cy="122" r="13" fill="#ffd97a"/>
+    <path d="M210 110 L228 132 L223 178 L197 178 L192 132 Z" fill="none" stroke="url(#bqBannerGold)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="210" cy="154" r="10" fill="#ffd97a"/>
+  </g>
+
+  <!-- open Quran -->
+  <g transform="translate(120,330)">
+    <path d="M150 30 C118 2 66 -6 22 8 L22 168 C66 154 118 162 150 192 C182 162 234 154 278 168 L278 8 C234 -6 182 2 150 30 Z" fill="#fff8e7"/>
+    <path d="M150 30 L150 192" stroke="#e3c98a" stroke-width="4"/>
+    <path d="M150 30 C118 2 66 -6 22 8 L22 168 C66 154 118 162 150 192 C182 162 234 154 278 168 L278 8 C234 -6 182 2 150 30 Z" fill="none" stroke="url(#bqBannerGold)" stroke-width="5" stroke-linejoin="round"/>
+    <g stroke="#075e46" stroke-width="6" stroke-linecap="round" opacity="0.7">
+      <path d="M48 44 C78 34 110 38 132 52"/>
+      <path d="M48 78 C78 68 110 72 132 86"/>
+      <path d="M48 112 C78 102 110 106 132 120"/>
+      <path d="M168 52 C190 38 222 34 252 44"/>
+      <path d="M168 86 C190 72 222 68 252 78"/>
+      <path d="M168 120 C190 106 222 102 252 112"/>
+    </g>
+    <path d="M70 226 L230 196 M230 226 L70 196" stroke="url(#bqBannerGold)" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- text -->
+  <text x="520" y="215" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="42" font-weight="600" fill="#ffd97a">কুরআন একাডেমি</text>
+  <text x="516" y="305" font-family="Georgia,'Times New Roman',serif" font-size="92" font-weight="700" fill="#ffffff">Quran Academy</text>
+  <rect x="522" y="335" width="150" height="6" rx="3" fill="url(#bqBannerGold)"/>
+  <text x="520" y="405" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="38" fill="#e7f5ee">সহজে এবং সঠিকভাবে কোরআন শিখুন</text>
+  <text x="520" y="462" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="30" fill="#bfe3d4">অনলাইন লাইভ ক্লাস • অভিজ্ঞ শিক্ষক • সকল বয়সের জন্য</text>
+</svg>
