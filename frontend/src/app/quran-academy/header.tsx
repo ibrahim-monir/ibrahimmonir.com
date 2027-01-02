@@ -30,7 +30,7 @@ export default function BqHeader() {
           <BqLogoMark className="bq-brand-logo" />
           <span className="bq-brand-text">
             <span className="bq-brand-name">কুরআন একাডেমি</span>
-            <span className="bq-brand-tag">BAYTUL QURAN</span>
+            <span className="bq-brand-tag">QURAN ACADEMY</span>
           </span>
         </Link>
 
