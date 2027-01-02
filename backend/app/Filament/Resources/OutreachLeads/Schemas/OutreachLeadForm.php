@@ -45,6 +45,13 @@ class OutreachLeadForm
                             'business-system' => 'Business system / POS / CRM',
                             'saas-mvp' => 'SaaS / MVP',
                             'white-label' => 'White-label development',
+                            'School website + online admission' => 'School website + online admission',
+                            'School management software' => 'School management software',
+                            'Admission / enquiry system' => 'Admission / enquiry system',
+                            'Website redesign' => 'Website redesign',
+                            'Student result / notice portal' => 'Student result / notice portal',
+                            'Website + admission system' => 'Website + admission system',
+                            'Custom web application' => 'Custom web application',
                         ]),
                         Select::make('priority')
                             ->options(['high' => 'High', 'medium' => 'Medium', 'low' => 'Low'])

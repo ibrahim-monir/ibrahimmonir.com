@@ -11,6 +11,10 @@ use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\TextInput;
+use Filament\Tables\Filters\Filter;
+use Illuminate\Database\Eloquent\Builder;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
@@ -27,8 +31,10 @@ class OutreachLeadsTable
     {
         return $table
             ->columns([
-                TextColumn::make('business_name')->searchable()->sortable()->limit(32),
-                TextColumn::make('country')->badge()->sortable(),
+                TextColumn::make('business_name')->searchable()->sortable()->limit(32)->weight('bold')
+                    ->url(fn (OutreachLead $record) => '/admin/outreach-leads/' . $record->id),
+                TextColumn::make('city')->label('District / City')->searchable()->sortable()->placeholder('—'),
+                TextColumn::make('country')->badge()->sortable()->toggleable(),
                 TextColumn::make('niche')->searchable()->toggleable(),
                 TextColumn::make('website_status')->label('Website')->badge()
                     ->color(fn (?string $state) => match ($state) {
@@ -67,6 +73,21 @@ class OutreachLeadsTable
                     ->options(array_combine(OutreachLead::STATUSES, OutreachLead::STATUSES)),
                 SelectFilter::make('priority')
                     ->options(['high' => 'High', 'medium' => 'Medium', 'low' => 'Low']),
+                SelectFilter::make('city')
+                    ->label('District / City')
+                    ->options(fn () => OutreachLead::query()->whereNotNull('city')
+                        ->distinct()->orderBy('city')->pluck('city', 'city')),
+                SelectFilter::make('website_status')
+                    ->label('Website status')
+                    ->options(['none' => 'No website', 'outdated' => 'Outdated', 'slow' => 'Slow', 'no_ecommerce' => 'No e-commerce', 'ok' => 'OK']),
+                Filter::make('score')
+                    ->form([
+                        TextInput::make('min')->label('Score min')->numeric(),
+                        TextInput::make('max')->label('Score max')->numeric(),
+                    ])
+                    ->query(fn (Builder $query, array $data) => $query
+                        ->when($data['min'] ?? null, fn ($q, $v) => $q->where('score', '>=', (int) $v))
+                        ->when($data['max'] ?? null, fn ($q, $v) => $q->where('score', '<=', (int) $v))),
                 SelectFilter::make('niche')
                     ->options(fn () => OutreachLead::query()->whereNotNull('niche')
                         ->distinct()->orderBy('niche')->pluck('niche', 'niche')),
@@ -80,6 +101,7 @@ class OutreachLeadsTable
                     ->action(function (OutreachLead $record, array $data): void {
                         self::queueSends(collect([$record]), (int) $data['template_id']);
                     }),
+                ViewAction::make()->label('Details'),
                 EditAction::make(),
             ])
             ->toolbarActions([

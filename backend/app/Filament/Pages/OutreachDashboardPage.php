@@ -72,20 +72,20 @@ class OutreachDashboardPage extends Page
         $byNiche = OutreachLead::select('niche', DB::raw('COUNT(*) as total'),
                 DB::raw('SUM(CASE WHEN last_contacted_at IS NOT NULL THEN 1 ELSE 0 END) as contacted'))
             ->groupBy('niche')->orderByDesc('total')->limit(15)->get()
-            ->map(fn ($r) => ['name' => $r->niche ?: '—', 'total' => (int) $r->total, 'contacted' => (int) $r->contacted])->all();
+            ->map(fn ($r) => ['key' => $r->niche, 'name' => $r->niche ?: '—', 'total' => (int) $r->total, 'contacted' => (int) $r->contacted])->all();
 
         $byCity = OutreachLead::select('city', 'country', DB::raw('COUNT(*) as total'),
                 DB::raw('SUM(CASE WHEN last_contacted_at IS NOT NULL THEN 1 ELSE 0 END) as contacted'))
             ->groupBy('city', 'country')->orderByDesc('total')->limit(15)->get()
-            ->map(fn ($r) => ['name' => trim(($r->city ?: '—') . ', ' . ($r->country ?: '')), 'total' => (int) $r->total, 'contacted' => (int) $r->contacted])->all();
+            ->map(fn ($r) => ['key' => $r->city, 'name' => trim(($r->city ?: '—') . ', ' . ($r->country ?: '')), 'total' => (int) $r->total, 'contacted' => (int) $r->contacted])->all();
 
         $byStatus = OutreachLead::select('status', DB::raw('COUNT(*) as total'))
             ->groupBy('status')->orderByDesc('total')->get()
-            ->map(fn ($r) => ['name' => $r->status, 'total' => (int) $r->total])->all();
+            ->map(fn ($r) => ['key' => $r->status, 'name' => $r->status, 'total' => (int) $r->total])->all();
 
         $recent = OutreachMessage::with('lead')->latest('id')->limit(10)->get()
             ->map(fn ($m) => [
-                'business' => $m->lead?->business_name ?? '—',
+                'lead_id' => $m->lead_id, 'business' => $m->lead?->business_name ?? '—',
                 'email' => $m->lead?->email ?? '—',
                 'subject' => $m->subject,
                 'status' => $m->status,
@@ -99,7 +99,7 @@ class OutreachDashboardPage extends Page
             ->havingRaw('opens_count + clicks_count > 0')
             ->orderByRaw('clicks_count DESC, opens_count DESC')->limit(10)->get()
             ->map(fn ($l) => [
-                'business' => $l->business_name, 'city' => $l->city, 'niche' => $l->niche,
+                'lead_id' => $l->id, 'business' => $l->business_name, 'city' => $l->city, 'niche' => $l->niche,
                 'opens' => (int) $l->opens_count, 'clicks' => (int) $l->clicks_count, 'status' => $l->status,
             ])->all();
 
