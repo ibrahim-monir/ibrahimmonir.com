@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Models\AmanatAppOpen;
 use App\Models\AmanatDownload;
 use App\Models\AmanatRelease;
+use App\Models\AmanatVisit;
 use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Placeholder;
@@ -62,14 +63,58 @@ class AmanatAppPage extends Page implements HasSchemas
     {
         $latest = AmanatRelease::latestRelease();
 
+        $visitsTotal = AmanatVisit::totalCount();
+        $dlTotal = AmanatDownload::totalCount();
+
         $this->stats = [
             'version_name' => $latest?->version_name,
             'version_code' => $latest?->version_code,
             'dl_today' => AmanatDownload::todayCount(),
-            'dl_total' => AmanatDownload::totalCount(),
+            'dl_total' => $dlTotal,
             'op_today' => AmanatAppOpen::todayCount(),
             'op_total' => AmanatAppOpen::totalCount(),
+            'visit_today' => AmanatVisit::todayCount(),
+            'visit_total' => $visitsTotal,
+            'visit_unique_today' => AmanatVisit::todayUnique(),
+            'visit_unique_total' => AmanatVisit::totalUnique(),
+            'conversion' => $visitsTotal > 0 ? round($dlTotal / $visitsTotal * 100, 1) : 0,
+            'days' => $this->dailySeries(30),
         ];
+    }
+
+    /**
+     * Last $days days (Asia/Dhaka, newest first): landing visits,
+     * unique visitors, APK downloads, iPhone/web opens, conversion %.
+     */
+    private function dailySeries(int $days): array
+    {
+        $today = now('Asia/Dhaka')->startOfDay();
+        $from = $today->copy()->subDays($days - 1)->toDateString();
+
+        $visits = AmanatVisit::query()->where('visit_date', '>=', $from)
+            ->get()->keyBy(fn ($r) => $r->visit_date->toDateString());
+        $downloads = AmanatDownload::query()->where('download_date', '>=', $from)
+            ->get()->keyBy(fn ($r) => $r->download_date->toDateString());
+        $opens = AmanatAppOpen::query()->where('open_date', '>=', $from)
+            ->get()->keyBy(fn ($r) => $r->open_date->toDateString());
+
+        $rows = [];
+        for ($i = 0; $i < $days; $i++) {
+            $date = $today->copy()->subDays($i);
+            $key = $date->toDateString();
+            $v = (int) ($visits[$key]->count ?? 0);
+            $dl = (int) ($downloads[$key]->count ?? 0);
+            $rows[] = [
+                'date' => $date->format('d M'),
+                'visits' => $v,
+                'unique' => (int) ($visits[$key]->unique_count ?? 0),
+                'downloads' => $dl,
+                'opens' => (int) ($opens[$key]->count ?? 0),
+                'conversion' => $v > 0 ? round($dl / $v * 100, 1) : 0,
+            ];
+        }
+
+        return $rows;
     }
 
     public function form(Schema $schema): Schema

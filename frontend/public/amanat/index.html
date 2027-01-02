@@ -634,6 +634,14 @@ ol.install li:not(:last-child)::after{content:"";position:absolute;left:19px;top
     });
   }
 
+  // Landing visit ping — once per browser session, no personal data
+  try{
+    if(!sessionStorage.getItem('amanat-visit')){
+      sessionStorage.setItem('amanat-visit','1');
+      fetch('https://ibrahimmonir.com/api/amanat/visit',{method:'POST',keepalive:true}).catch(function(){});
+    }
+  }catch(e){}
+
   // APK download counter (public, dynamic)
   var dlTotal=null;
   function bnNum(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
