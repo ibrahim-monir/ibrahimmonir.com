@@ -27,6 +27,13 @@
     RewriteRule ^(api|admin|up|sanctum)(/.*)?$ /app/index.php [L]
     RewriteRule ^livewire-[0-9a-f]{8}(/.*)?$ /app/index.php [L]
 
+    # Product landing pages are auto-created from the admin: known slugs
+    # are pre-rendered at build time (products/{slug}.html); a product
+    # added after the last deploy has no static file yet, so serve the
+    # landing shell (products/view.html) which renders it from the API.
+    RewriteCond %{DOCUMENT_ROOT}/products/$1.html !-f
+    RewriteRule ^products/([a-z0-9][a-z0-9-]*)/?$ products/view.html [L]
+
     # Next's static export writes clean URLs as "route.html" files (e.g.
     # blog/test-post.html for /blog/test-post), not route/index.html -- map
     # extension-less requests to the matching .html file.

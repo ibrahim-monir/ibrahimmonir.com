@@ -1,28 +1,32 @@
 'use client';
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Download } from "lucide-react";
+import {
+  API,
+  FALLBACK_PRODUCTS,
+  categoryLabel,
+  ctaHref,
+  productImg,
+  type Product,
+} from "@/lib/products";
 
-const categories = ["All", "Android App", "WordPress", "WooCommerce"];
-
-// Ibrahim's own plugins. `href` is the public repo; without one, "Get It"
-// goes to the contact page.
-// Product banners live in docroot/products-img/ (uploaded via cPanel).
-
-const products: { title: string; category: string; price: string; desc: string; tags: string[]; href?: string; image: string }[] = [
-  { title: "Amanat — Savings Challenge App (আমানত)", category: "Android App", price: "Free", desc: "365-day savings challenge: save ৳1 on day 1, ৳2 on day 2... ৳66,795 in a year. Fully offline Bangla UI, smart reminders, streaks, family profiles and optional Google Drive sync.", tags: ["Android", "Offline-first", "Bangla UI"], href: "/amanat", image: "/amanat/feature-graphic.png" },
-  { title: "Smart Blogger Toolkit",      category: "WordPress",   price: "Free", desc: "Modular toolkit for bloggers: reading time, SEO basics, auto table of contents, related posts, Rank Math integration and a redirect manager.", tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-blogger-toolkit", image: "/products-img/smart-blogger-toolkit-banner.svg" },
-  { title: "Smart WP Migration",         category: "WordPress",   price: "Free", desc: "Back up, export and import a full WordPress site (database + files) as a single .wpress package.",                                            tags: ["WordPress", "PHP"], href: "https://github.com/ibrahim-monir/smart-wp-migration", image: "/products-img/smart-wp-migration-banner.svg" },
-  { title: "Ultra Addons for Side Cart", category: "WooCommerce", price: "Free", desc: "10+ add-ons for the WooCommerce side cart: extra cart features and upsells.",                                                                 tags: ["WooCommerce", "PHP", "JS"], href: "https://github.com/ibrahim-monir/Ultra-Addons-for-Side-Cart-Woocommerce", image: "/products-img/ultra-addons-side-cart-banner.svg" },
-  { title: "BOGO Offer with Badge",      category: "WooCommerce", price: "Free", desc: "Buy-one-get-one offers with product badges that highlight the deal on shop and product pages.",                                         tags: ["WooCommerce", "PHP"], href: "https://github.com/ibrahim-monir/bogo-offer-with-badge", image: "/products-img/bogo-offer-badge-banner.svg" },
-  { title: "Smart FSFSP",                category: "WooCommerce", price: "Ask",  desc: "Free-shipping rules for WooCommerce with an admin settings screen: set thresholds and conditions without code.",                        tags: ["WooCommerce", "PHP"], image: "/products-img/smart-fsfsp-banner.svg" },
-];
+// Product list renders from the admin (API) at runtime — adding a product
+// in Filament Products shows it here and auto-creates its landing page at
+// /products/{slug}, no redeploy needed. Fallback only if the API is down.
 
 export default function ProductsClient() {
   const [active, setActive] = useState("All");
+  const [products, setProducts] = useState<Product[]>(FALLBACK_PRODUCTS);
   const [amanatDownloads, setAmanatDownloads] = useState(0);
 
   useEffect(() => {
+    fetch(`${API}/products?per_page=100`, { headers: { Accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d && Array.isArray(d.data) && d.data.length > 0) setProducts(d.data);
+      })
+      .catch(() => {});
+
     fetch("https://ibrahimmonir.com/api/amanat/downloads")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (d && typeof d.total === "number") setAmanatDownloads(d.total); })
@@ -31,7 +35,12 @@ export default function ProductsClient() {
 
   const bn = (n: number) => n.toLocaleString("bn-BD");
 
-  const filtered = active === "All" ? products : products.filter(p => p.category === active);
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(products.map((p) => p.category)))],
+    [products]
+  );
+
+  const filtered = active === "All" ? products : products.filter((p) => p.category === active);
 
   return (
     <>
@@ -48,67 +57,68 @@ export default function ProductsClient() {
               border: `1px solid ${active === c ? "var(--primary)" : "var(--border)"}`,
             }}
           >
-            {c}
+            {c === "All" ? "All" : categoryLabel(c)}
           </button>
         ))}
       </div>
 
       {/* Product grid */}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((p) => (
-          <div key={p.title} className="card overflow-hidden hover:border-[var(--primary)]/50 transition-all group flex flex-col h-full">
-            <div className="h-44 relative overflow-hidden" style={{ background: "var(--bg-muted)" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.image} alt={p.title} loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-            </div>
-            <div className="p-6 flex flex-col flex-1">
-              <div className="flex items-start justify-between gap-2 mb-2">
-                <h3 className="font-bold text-lg">{p.title}</h3>
-                <span className="font-bold text-sm shrink-0"
-                  style={{ color: p.price === "Free" ? "var(--success)" : "var(--accent)" }}>
-                  {p.price}
-                </span>
-              </div>
-              <p className="text-sm mb-4 leading-relaxed" style={{ color: "var(--text-muted)" }}>{p.desc}</p>
-              <div className="flex flex-wrap gap-2 mb-5">
-                {p.tags.map((t) => (
-                  <span key={t} className="text-xs px-2 py-1 rounded-md"
-                    style={{ background: "rgba(237,28,36,0.1)", color: "#ED1C24" }}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {p.href === "/amanat" && amanatDownloads > 0 && (
-                <p className="text-sm font-semibold mb-3" style={{ color: "#17614B" }}>
-                  {bn(amanatDownloads)} বার ডাউনলোড হয়েছে
-                </p>
-              )}
-              <div className="mt-auto pt-1">
-                {p.href ? (
-                  <a href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-px"
-                    style={{ background: p.href === "/amanat" ? "#17614B" : "var(--primary)" }}>
-                    <Download size={16} />
-                    {p.href === "/amanat" ? "Download App" : "Get It"}
-                    <span className="font-medium opacity-80">
-                      · {p.href === "/amanat" ? "Free" : "On GitHub"}
-                    </span>
-                    <ArrowRight size={15} />
-                  </a>
-                ) : (
-                  <Link href="/contact"
-                    className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-bold transition-all hover:-translate-y-px"
-                    style={{ border: "1.5px solid var(--primary)", color: "var(--primary)" }}>
-                    <Download size={16} /> Get It
-                    <span className="font-medium opacity-80">· On request</span>
-                    <ArrowRight size={15} />
-                  </Link>
+        {filtered.map((p) => {
+          const image = productImg(p.image);
+          const isAmanat = p.slug === "amanat-savings-challenge-app";
+          return (
+            <div key={p.slug} className="card overflow-hidden hover:border-[var(--primary)]/50 transition-all group flex flex-col h-full">
+              {/* Plain <a>: landing pages for brand-new products are served
+                  by the .htaccess shell fallback, which needs a document load. */}
+              <a href={p.landing_url} className="block h-44 relative overflow-hidden" style={{ background: "var(--bg-muted)" }}>
+                {image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={image} alt={p.title} loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 )}
+              </a>
+              <div className="p-6 flex flex-col flex-1">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <h3 className="font-bold text-lg">
+                    <a href={p.landing_url} className="hover:underline">{p.title}</a>
+                  </h3>
+                  <span className="font-bold text-sm shrink-0"
+                    style={{ color: p.price_label === "Free" ? "var(--success)" : "var(--accent)" }}>
+                    {p.price_label}
+                  </span>
+                </div>
+                <p className="text-sm mb-4 leading-relaxed" style={{ color: "var(--text-muted)" }}>{p.short_desc}</p>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {(p.tags ?? []).map((t) => (
+                    <span key={t} className="text-xs px-2 py-1 rounded-md"
+                      style={{ background: "rgba(237,28,36,0.1)", color: "#ED1C24" }}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                {isAmanat && amanatDownloads > 0 && (
+                  <p className="text-sm font-semibold mb-3" style={{ color: "#17614B" }}>
+                    {bn(amanatDownloads)} বার ডাউনলোড হয়েছে
+                  </p>
+                )}
+                <div className="mt-auto pt-1 flex gap-2">
+                  <a href={ctaHref(p)}
+                    className="flex flex-1 items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold text-white transition-all hover:opacity-90 hover:-translate-y-px"
+                    style={{ background: isAmanat ? "#17614B" : "var(--primary)" }}>
+                    <Download size={16} />
+                    {p.cta_label ?? "Get It"}
+                  </a>
+                  <a href={p.landing_url}
+                    className="flex items-center justify-center gap-1 py-3 px-4 rounded-xl text-sm font-bold transition-all hover:-translate-y-px"
+                    style={{ border: "1.5px solid var(--border-strong)", color: "var(--text-muted)" }}>
+                    Details <ArrowRight size={15} />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {filtered.length === 0 && (
