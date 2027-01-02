@@ -13,8 +13,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
     const res = await fetch(`${API}/products?per_page=100`);
     if (res.ok) {
       const data = await res.json();
-      const slugs = (data.data ?? []).map((p: Product) => ({ slug: p.slug }));
-      if (slugs.length > 0) return slugs;
+      const slugs = new Set<string>((data.data ?? []).map((p: Product) => p.slug));
+      FALLBACK_PRODUCTS.forEach((p) => slugs.add(p.slug));
+      if (slugs.size > 0) return Array.from(slugs).map((slug) => ({ slug }));
     }
   } catch { /* fall through to fallback slugs */ }
   return FALLBACK_PRODUCTS.map((p) => ({ slug: p.slug }));

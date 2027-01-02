@@ -58,6 +58,10 @@ export default function ProductLandingClient({ slug: slugProp }: { slug?: string
     }
   }, [slugProp]);
 
+  useEffect(() => {
+    if (product) document.title = `${product.title} | Ibrahim Monir`;
+  }, [product]);
+
   if (notFoundState) {
     return (
       <div className="py-24 text-center">
