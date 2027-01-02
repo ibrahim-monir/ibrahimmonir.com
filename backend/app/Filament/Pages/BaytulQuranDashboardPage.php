@@ -18,7 +18,7 @@ class BaytulQuranDashboardPage extends Page
     protected static ?int $navigationSort = 1;
     protected static ?string $slug = 'quran-academy-dashboard';
 
-    protected string $view = 'filament.pages.quran-academy-dashboard-page';
+    protected string $view = 'filament.pages.baytul-quran-dashboard-page';
 
     public array $stats = [];
 
